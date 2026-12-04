@@ -406,16 +406,24 @@
         </div>
 
         <!-- 3D Map Viewport -->
-        <div class="relative rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-900 h-[380px] sm:h-[440px]">
-          <div id="map3d-container" class="w-full h-full"></div>
-          <div id="three-labels-layer" class="hidden absolute inset-0 pointer-events-none overflow-hidden"></div>
-          <div id="three-hint" class="hidden absolute bottom-3 left-3 bg-slate-900/75 text-white text-[11px] font-bold px-3 py-1.5 rounded-full backdrop-blur-xs pointer-events-none">
-            🖱️ 2D 平面模式：左鍵拖曳平移｜滾輪縮放｜點右上角「切換 3D 立體地形」檢視立體起伏
+        <div class="space-y-2.5">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-900 h-[330px] sm:h-[400px] md:h-[440px]">
+            <div id="map3d-container" class="w-full h-full touch-none"></div>
+            <div id="three-labels-layer" class="hidden absolute inset-0 pointer-events-none overflow-hidden"></div>
+            <div id="three-hint" class="hidden absolute bottom-2.5 left-2.5 right-2.5 md:right-auto bg-slate-900/80 text-white text-[10px] sm:text-[11px] font-bold px-3 py-1.5 rounded-xl md:rounded-full backdrop-blur-xs pointer-events-none">
+              🖱️ 2D 平面模式：左鍵拖曳平移｜滾輪縮放｜點右上角「切換 3D 立體地形」檢視立體起伏
+            </div>
           </div>
-          <div id="focus-info-card" class="absolute top-3 left-3 max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 shadow-lg border border-slate-200 z-10">
-            <div class="flex items-center gap-1.5">
-              <span id="focus-badge" class="px-2 py-0.5 rounded-md text-[10px] font-black bg-skyplay-100 text-skyplay-700">全覽</span>
-              <h3 id="focus-title" class="font-black text-sm text-slate-800">北美三大地形全覽</h3>
+
+          <div id="focus-info-card" class="md:relative md:mt-0 bg-white/95 backdrop-blur-xs rounded-2xl p-3 sm:p-3.5 shadow-sm border border-slate-200 z-10">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="focus-badge" class="px-2 py-0.5 rounded-md text-[10px] font-black bg-skyplay-100 text-skyplay-700 shrink-0">全覽</span>
+                <h3 id="focus-title" class="font-black text-xs sm:text-sm text-slate-800 truncate">北美三大地形全覽</h3>
+              </div>
+              <button id="btn-toggle-focus-desc" onclick="toggleFocusCardCollapse()" class="btn-bouncy shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-extrabold">
+                🔼 收合說明
+              </button>
             </div>
             <p id="focus-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed font-medium"></p>
           </div>
@@ -747,6 +755,7 @@
     let lang = 'zh';
     let activeModule = 0;
     let is3DMode = false;
+    let isFocusCardCollapsed = false;
     let currentFocusType = 'landmark';
     let currentFocusKey = 'overview';
     let currentRegionDetailKey = 'west';
@@ -2116,12 +2125,20 @@
       const badge = document.getElementById('focus-badge');
       const title = document.getElementById('focus-title');
       const desc = document.getElementById('focus-desc');
+      const toggleBtn = document.getElementById('btn-toggle-focus-desc');
       if (!badge || !title || !desc) return;
+
+      if (toggleBtn) {
+        toggleBtn.textContent = isFocusCardCollapsed
+          ? (lang === 'zh' ? '🔽 展開說明' : '🔽 Expand')
+          : (lang === 'zh' ? '🔼 收合說明' : '🔼 Collapse');
+      }
+      desc.classList.toggle('hidden', isFocusCardCollapsed);
 
       if (currentFocusType === 'park' && PARKS[currentFocusKey]) {
         const pk = PARKS[currentFocusKey];
         badge.textContent = lang === 'zh' ? '🏞️ 國家公園' : '🏞️ National Park';
-        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-800';
+        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-800 shrink-0';
         title.textContent = pk.name[lang];
         desc.textContent = pk.desc[lang];
       } else {
@@ -2133,11 +2150,16 @@
         };
         const r = regLabels[lm.region] || regLabels.west;
         badge.textContent = currentFocusKey === 'overview' ? (lang === 'zh' ? '🗺️ 全覽' : '🗺️ Overview') : r[lang];
-        badge.className = `px-2 py-0.5 rounded-md text-[10px] font-black ${currentFocusKey === 'overview' ? 'bg-skyplay-100 text-skyplay-700' : r.cls}`;
+        badge.className = `px-2 py-0.5 rounded-md text-[10px] font-black shrink-0 ${currentFocusKey === 'overview' ? 'bg-skyplay-100 text-skyplay-700' : r.cls}`;
         title.textContent = lm.name[lang];
         desc.textContent = lm.desc[lang];
       }
     }
+
+    window.toggleFocusCardCollapse = function() {
+      isFocusCardCollapsed = !isFocusCardCollapsed;
+      updateFocusCard();
+    };
 
     function initMap3D() {
       if (threeMap) {
