@@ -112,7 +112,7 @@
       box-shadow: none !important;
     }
 
-    /* NBA Marker Accurate Centering (No translate conflict with pulse animation) */
+    /* NBA Marker Accurate Centering */
     .nba-pin-wrapper {
       position: relative;
       width: 44px;
@@ -195,7 +195,7 @@
       fill-opacity: 1 !important;
     }
 
-    /* Isolate map stacking context so maps stay fixed inside their frames and never overlap header/tabs when scrolling */
+    /* Isolate map stacking context */
     #nba-map-wrap,
     #map3d-viewport-wrap,
     #parks-map-wrap,
@@ -205,7 +205,7 @@
       z-index: 1;
     }
 
-    /* Fullscreen Map Mode (Works reliably even inside Google Sites iframe) */
+    /* Fullscreen Map Mode */
     .map-fullscreen-active {
       position: fixed !important;
       inset: 0 !important;
@@ -225,7 +225,6 @@
     }
 
     /* ==================== Adaptive Multi-Platform Layouts ==================== */
-    /* Clean horizontal swipe for nav tabs on touch screens */
     .nav-scroll-bar {
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -234,7 +233,6 @@
       display: none;
     }
 
-    /* Mobile Platform Optimization (Auto on < 640px or manual Mobile mode) */
     @media (max-width: 639px) {
       .map-responsive-box {
         height: 52vh !important;
@@ -264,7 +262,6 @@
       min-height: 44px;
     }
 
-    /* Interactive Whiteboard Optimization (Auto on large touchscreens or manual Whiteboard mode) */
     html.platform-whiteboard {
       font-size: 19px;
     }
@@ -303,7 +300,6 @@
       padding: 3px 10px;
     }
 
-    /* Subtle scrollbar */
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track { background: #F1F5F9; }
     ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; }
@@ -446,7 +442,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-slate-900">🏔️ 模組一：北美三大地形區與 3D 立體衛星探索</h2>
-            <p class="text-slate-600">「全覽」顯示主幹大地形；點擊「西部／中部／東部聚焦」可展開各分區小地形標示與冰河界線。</p>
+            <p class="text-slate-600">「全覽」顯示主幹大地形；點擊「西部高山盆地／中部平原／東部低山」可展開各分區小地形標示與冰河界線。</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-mode-2d" onclick="setTerrainMode('2d')" class="btn-bouncy px-4 py-2 rounded-2xl font-black border-2 bg-white text-slate-700 border-slate-300">
@@ -464,13 +460,13 @@
             🌎 北美三大地形全覽
           </button>
           <button onclick="focusTerrainRegion('west')" data-focus="west" class="focus-btn btn-bouncy px-4 py-2 rounded-2xl font-black border-2 bg-amber-50 text-amber-900 border-amber-300">
-            ⛰️ 西部聚焦（高山・高原・谷地）
+            ⛰️ 西部高山盆地（高山・高原・谷地）
           </button>
           <button onclick="focusTerrainRegion('central')" data-focus="central" class="focus-btn btn-bouncy px-4 py-2 rounded-2xl font-black border-2 bg-emerald-50 text-emerald-900 border-emerald-300">
-            🌾 中部聚焦（平原・五大湖・冰河界）
+            🌾 中部平原（平原・五大湖・冰河界）
           </button>
           <button onclick="focusTerrainRegion('east')" data-focus="east" class="focus-btn btn-bouncy px-4 py-2 rounded-2xl font-black border-2 bg-sky-50 text-sky-900 border-sky-300">
-            ⚓ 東部聚焦（古老山地・伊利運河・U型谷）
+            ⚓ 東部低山（古老山地・伊利運河・U型谷）
           </button>
         </div>
 
@@ -479,12 +475,11 @@
           <div id="map3d-container" class="w-full h-full touch-none"></div>
           <div id="three-labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
-          <!-- Top-right on Tablet/Web/Whiteboard, Bottom-right on Mobile to avoid overlapping touch toolbar -->
           <button onclick="toggleMapFullscreen('map3d-viewport-wrap', this)" class="btn-bouncy absolute bottom-3 right-3 sm:top-3 sm:bottom-auto z-20 px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border-2 border-white/30 font-black shadow-lg">
             ⛶ 放大全螢幕
           </button>
 
-          <!-- Top-left Touch Controls (Persistent +/- zoom + 3D Pan/Rotate toggle) -->
+          <!-- Top-left Touch Controls -->
           <div id="three-touch-toolbar" class="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2">
             <button onclick="zoomTerrain(0.84)" class="btn-bouncy w-12 h-12 rounded-xl bg-white/95 text-slate-900 font-black border-2 border-slate-300 shadow-lg flex items-center justify-center" title="放大">＋</button>
             <button onclick="zoomTerrain(1.18)" class="btn-bouncy w-12 h-12 rounded-xl bg-white/95 text-slate-900 font-black border-2 border-slate-300 shadow-lg flex items-center justify-center" title="縮小">－</button>
@@ -502,7 +497,7 @@
         <!-- Focus Detail Card -->
         <div id="terrain-focus-card" class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2">
           <h3 id="focus-card-title" class="text-slate-900">🌎 北美三大地形全覽：西高、中低、東緩</h3>
-          <p id="focus-card-desc" class="text-slate-700">北美洲地形呈現明顯的「南北縱列」分布：西部為年輕高峻的落磯山脈與山間高原谷地、中部為寬廣平坦的密西西比河平原與冰蝕五大湖區、東部為古老低緩的阿帕拉契山脈與大西洋沿岸平原。</p>
+          <p id="focus-card-desc" class="text-slate-700">北美洲地形呈現明顯的「南北縱列」分布：西部高山盆地包含年輕高峻的落磯山脈與山間高原谷地、中部平原為寬廣平坦的密西西比河平原與冰蝕五大湖區、東部低山則為古老低緩的阿帕拉契山脈與大西洋沿岸平原。</p>
         </div>
 
         <!-- Structured West / Central / East Cards -->
@@ -531,16 +526,16 @@
             <!-- Top 3 Major Region Brackets -->
             <g font-size="14" font-weight="900">
               <path d="M 122,38 L 122,28 L 512,28 L 512,38" fill="none" stroke="#B45309" stroke-width="2.5" />
-              <text x="317" y="21" text-anchor="middle" fill="#B45309">西部：年輕高峻山地與山間高原盆地</text>
+              <text x="317" y="21" text-anchor="middle" fill="#B45309">西部高山盆地</text>
 
               <path d="M 522,38 L 522,28 L 828,28 L 828,38" fill="none" stroke="#047857" stroke-width="2.5" />
-              <text x="675" y="21" text-anchor="middle" fill="#047857">中部：寬廣平坦大平原</text>
+              <text x="675" y="21" text-anchor="middle" fill="#047857">中部平原</text>
 
               <path d="M 838,38 L 838,28 L 1014,28 L 1014,38" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
-              <text x="926" y="21" text-anchor="middle" fill="#1D4ED8">東部：古老低山與平原</text>
+              <text x="926" y="21" text-anchor="middle" fill="#1D4ED8">東部低山</text>
             </g>
 
-            <!-- Elevation Gridlines & Y-Axis Scale (50px = 1,000m, 0m at y=290) -->
+            <!-- Elevation Gridlines & Y-Axis Scale -->
             <g stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 5">
               <line x1="68" y1="90" x2="1085" y2="90" />
               <line x1="68" y1="140" x2="1085" y2="140" />
@@ -555,11 +550,11 @@
               <text x="62" y="294">0m</text>
             </g>
 
-            <!-- Pacific Ocean (Left) & Atlantic Ocean (Right) -->
+            <!-- Pacific Ocean & Atlantic Ocean -->
             <rect x="68" y="290" width="54" height="52" fill="#7DD3FC" />
             <rect x="1012" y="290" width="73" height="52" fill="#7DD3FC" />
 
-            <!-- Continental Bedrock Base (Below 0m, separating land from oceans) -->
+            <!-- Continental Bedrock Base -->
             <rect x="118" y="290" width="898" height="52" fill="url(#bedrockGrad)" />
             <line x1="68" y1="290" x2="1085" y2="290" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4" />
 
@@ -575,21 +570,20 @@
                      L 992,285 L 1016,290 Z"
                   fill="url(#profGrad)" stroke="#78350F" stroke-width="3" stroke-linejoin="round" />
 
-            <!-- Subtle Mississippi River Channel Marker -->
             <circle cx="755" cy="281" r="4.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5" />
 
             <!-- Ocean Labels -->
             <text x="94" y="322" text-anchor="middle" fill="#0369A1" font-size="16" font-weight="900">太平洋</text>
             <text x="1048" y="322" text-anchor="middle" fill="#0369A1" font-size="16" font-weight="900">大西洋</text>
 
-            <!-- Leader Lines for Lowland / Valley Labels -->
+            <!-- Leader Lines -->
             <line x1="186" y1="170" x2="186" y2="278" stroke="#065F46" stroke-width="1.8" stroke-dasharray="4 3" />
             <circle cx="186" cy="279" r="3" fill="#065F46" />
 
             <line x1="986" y1="252" x2="986" y2="281" stroke="#0369A1" stroke-width="1.8" stroke-dasharray="4 3" />
             <circle cx="986" cy="282" r="3" fill="#0369A1" />
 
-            <!-- Landform Labels (Clearly Separated, Zero Overlap) -->
+            <!-- Landform Labels -->
             <text x="138" y="214" text-anchor="middle" fill="#7C2D12" font-size="15" font-weight="900">海岸山脈</text>
 
             <rect x="132" y="144" width="108" height="24" rx="12" fill="rgba(255,255,255,0.92)" stroke="#10B981" stroke-width="1.5" />
@@ -611,7 +605,6 @@
             <rect x="932" y="226" width="118" height="24" rx="12" fill="rgba(255,255,255,0.92)" stroke="#0284C7" stroke-width="1.5" />
             <text x="991" y="243" text-anchor="middle" fill="#0369A1" font-size="14" font-weight="900">大西洋沿岸平原</text>
 
-            <!-- Bottom Direction Indicator -->
             <text x="95" y="366" text-anchor="middle" fill="#475569" font-size="13" font-weight="900">◀ 西</text>
             <text x="568" y="366" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">北緯 40° 橫貫剖面圖</text>
             <text x="1048" y="366" text-anchor="middle" fill="#475569" font-size="13" font-weight="900">東 ▶</text>
@@ -638,7 +631,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-slate-900">🧩 互動練習一：三大地形特徵分類配對</h2>
-            <p class="text-slate-600">先點選一張地形特徵卡，再點擊對應的「西部」、「中部」或「東部」分類籃。</p>
+            <p class="text-slate-600">先點選一張地形特徵卡，再點擊對應的「西部高山盆地」、「中部平原」或「東部低山」分類籃。</p>
           </div>
           <span class="px-4 py-2 rounded-2xl bg-sky-100 text-sky-900 font-black border-2 border-sky-300">
             完成：<span id="topo-match-score">0</span> / 6
@@ -647,15 +640,15 @@
         <div id="topo-cards-pool" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button onclick="placeTopoCard('west')" class="btn-bouncy p-5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-left space-y-2">
-            <h3 class="text-amber-900">⛰️ 西部高山與高原區</h3>
+            <h3 class="text-amber-900">⛰️ 西部高山盆地</h3>
             <div id="topo-bin-west" class="space-y-1.5"></div>
           </button>
           <button onclick="placeTopoCard('central')" class="btn-bouncy p-5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-left space-y-2">
-            <h3 class="text-emerald-900">🌾 中部大平原與湖區</h3>
+            <h3 class="text-emerald-900">🌾 中部平原</h3>
             <div id="topo-bin-central" class="space-y-1.5"></div>
           </button>
           <button onclick="placeTopoCard('east')" class="btn-bouncy p-5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-left space-y-2">
-            <h3 class="text-sky-900">⚓ 東部古老山地與沿岸</h3>
+            <h3 class="text-sky-900">⚓ 東部低山</h3>
             <div id="topo-bin-east" class="space-y-1.5"></div>
           </button>
         </div>
@@ -697,7 +690,7 @@
           </div>
         </div>
 
-        <!-- Toggleable Atmospheric & Air Mass Layer Controls (Hidden by default) -->
+        <!-- Toggleable Atmospheric & Air Mass Layer Controls -->
         <div id="climate-layer-controls" class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200"></div>
 
         <!-- Climate Map -->
@@ -809,7 +802,6 @@
             <path d="M 55,155 Q 180,155 310,95" fill="none" stroke="#0284C7" stroke-width="6" stroke-dasharray="10 6" />
             <polygon points="315,92 294,88 304,109" fill="#0284C7" />
             <text x="165" y="118" fill="#0369A1" font-size="18" font-weight="900">盛行西風 (暖濕水氣)</text>
-            <!-- Rain drops -->
             <text x="275" y="165" font-size="24">🌧️🌧️</text>
             <text x="395" y="45" text-anchor="middle" fill="#7C2D12" font-size="18" font-weight="900">② 西部高大山脈</text>
             <path d="M 460,95 Q 580,145 730,175" fill="none" stroke="#EA580C" stroke-width="6" stroke-dasharray="10 6" />
@@ -895,7 +887,7 @@
               <div id="res-detail-tag" class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-black text-sm">自然資源圖說</div>
               <div class="space-y-1">
                 <div class="font-black text-slate-800">🌋 地質與自然環境關聯：</div>
-                <p id="res-detail-geo" class="text-slate-700">美國西部多高山與岩漿活動，富藏金、銀、銅、鉛、鈾等金屬礦；中南部沉積盆地與沿海富藏石油、天然氣與頁岩油；東北部古老低山與湖區則富藏煤礦與鐵礦。</p>
+                <p id="res-detail-geo" class="text-slate-700">美國西部高山盆地多火山與岩漿活動，富藏金、銀、銅、鉛、鈾等金屬礦；中部平原沉積盆地與沿海富藏石油、天然氣與頁岩油；東部低山與湖區則富藏煤礦與鐵礦。</p>
               </div>
               <div class="space-y-1">
                 <div class="font-black text-slate-800">🏭 區域發展影響：</div>
@@ -922,40 +914,157 @@
     </section>
   </main>
 
-  <!-- ==================== LOGIN & TEACHER DASHBOARD MODAL ==================== -->
-  <div id="login-modal" class="hidden fixed inset-0 z-[9200] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl border-2 border-slate-200">
-      <div class="flex items-center justify-between">
+  <!-- ==================== LOGIN & UPGRADED TEACHER DASHBOARD MODAL ==================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-[9200] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div id="login-modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-5 shadow-2xl border-2 border-slate-200 transition-all">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-slate-900">👤 學生登入與教師後台</h2>
-        <button onclick="closeLoginModal()" class="btn-bouncy w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-700">✕</button>
+        <div class="flex items-center gap-2">
+          <span id="fb-conn-pill" class="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-900 border border-amber-300">🟡 單機模式</span>
+          <button onclick="closeLoginModal()" class="btn-bouncy w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-700">✕</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="stu-class" type="text" placeholder="班級" class="p-3 rounded-xl border-2 border-slate-300" />
-        <input id="stu-seat" type="text" placeholder="座號" class="p-3 rounded-xl border-2 border-slate-300" />
-        <input id="stu-name" type="text" placeholder="姓名" class="p-3 rounded-xl border-2 border-slate-300" />
+      <!-- Student Login Section -->
+      <div class="p-4 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-3">
+        <div class="font-black text-sky-950">🎒 學生身分登錄</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="stu-class" type="text" placeholder="班級" class="p-3 rounded-xl border-2 border-slate-300 bg-white" />
+          <input id="stu-seat" type="text" placeholder="座號" class="p-3 rounded-xl border-2 border-slate-300 bg-white" />
+          <input id="stu-name" type="text" placeholder="姓名" class="p-3 rounded-xl border-2 border-slate-300 bg-white" />
+        </div>
+        <button onclick="saveStudentProfile()" class="btn-bouncy w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black shadow-sm">
+          🚀 儲存學生身分並開始探險
+        </button>
       </div>
-      <button onclick="saveStudentProfile()" class="btn-bouncy w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black">
-        🚀 儲存學生身分並開始探險
-      </button>
 
       <hr class="border-slate-200" />
 
-      <div class="space-y-3">
-        <h3 class="text-slate-900">👩‍🏫 教師後台與師生同步廣播</h3>
-        <div class="flex flex-wrap gap-2">
-          <input id="teacher-pwd" type="password" placeholder="輸入教師密碼" class="flex-1 min-w-[200px] p-3 rounded-xl border-2 border-slate-300" />
-          <button onclick="loginTeacher()" class="btn-bouncy px-5 py-3 rounded-xl bg-slate-900 text-white font-black">驗證登入</button>
-        </div>
-        <div id="teacher-panel" class="hidden p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-black text-emerald-700">✅ 已進入教師模式</span>
-            <button onclick="toggleTeacherSync()" class="btn-bouncy px-4 py-2 rounded-xl bg-rose-600 text-white font-black">
-              📡 切換同步學生畫面
-            </button>
+      <!-- Teacher Auth & Upgraded 3-Tab Dashboard -->
+      <div class="space-y-4">
+        <div id="teacher-auth-row" class="space-y-2.5">
+          <h3 class="text-slate-900">👩‍🏫 教師後台與師生同步廣播</h3>
+          <div class="flex flex-wrap gap-2">
+            <input id="teacher-pwd" type="password" placeholder="輸入教師密碼" onkeydown="if(event.key==='Enter') loginTeacher()" class="flex-1 min-w-[200px] p-3 rounded-xl border-2 border-slate-300" />
+            <button onclick="loginTeacher()" class="btn-bouncy px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black">驗證登入</button>
           </div>
-          <p id="firebase-status-note" class="text-slate-600"></p>
-          <div id="teacher-submissions-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <div id="teacher-panel" class="hidden space-y-4">
+          <!-- Teacher Dashboard Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-200 pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchTeacherDashTab('sync')" data-tdash="sync" class="tdash-btn btn-bouncy px-4 py-2 rounded-xl font-black bg-slate-900 text-white">
+                📡 課堂同步控制
+              </button>
+              <button onclick="switchTeacherDashTab('progress')" data-tdash="progress" class="tdash-btn btn-bouncy px-4 py-2 rounded-xl font-black bg-slate-100 text-slate-700 hover:bg-slate-200">
+                📊 學生進度與成績
+              </button>
+              <button onclick="switchTeacherDashTab('wall')" data-tdash="wall" class="tdash-btn btn-bouncy px-4 py-2 rounded-xl font-black bg-slate-100 text-slate-700 hover:bg-slate-200">
+                💬 任務三簡答牆
+              </button>
+            </div>
+            <span id="firebase-status-note" class="text-sm font-bold text-slate-600"></span>
+          </div>
+
+          <!-- Dash Tab 1: Sync Control -->
+          <div id="tdash-sync" class="tdash-panel space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <button id="dash-btn-sync" onclick="toggleTeacherSync()" class="btn-bouncy p-4 rounded-2xl bg-slate-800 text-white font-black text-left space-y-1 shadow-sm">
+                <div class="text-lg">📡 同步廣播：關閉</div>
+                <div class="text-xs opacity-85 font-bold">開啟後學生畫面會即時跟隨切換</div>
+              </button>
+              <button id="dash-btn-lock" onclick="toggleLockStudentTabs()" class="btn-bouncy p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-300 font-black text-left space-y-1">
+                <div class="text-lg">🔓 鎖定學生分頁：關閉</div>
+                <div class="text-xs opacity-85 font-bold">開啟後學生無法自行切換其他模組</div>
+              </button>
+              <button onclick="forcePushTeacherState()" class="btn-bouncy p-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-left space-y-1 shadow-sm">
+                <div class="text-lg">⚡ 立即推送目前畫面</div>
+                <div class="text-xs opacity-90 font-bold">強制將所有學生重新對齊至目前視角</div>
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-1.5">
+              <div class="font-black text-slate-800">📺 目前同步狀態預覽</div>
+              <div id="dash-sync-preview" class="text-sm font-bold text-sky-900"></div>
+            </div>
+          </div>
+
+          <!-- Dash Tab 2: Student Progress & CSV Export -->
+          <div id="tdash-progress" class="tdash-panel hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                <div class="text-sm font-bold text-sky-800">已登錄學生數</div>
+                <div id="kpi-stu-count" class="text-2xl font-black text-sky-950">0 人</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                <div class="text-sm font-bold text-emerald-800">全班平均分數</div>
+                <div id="kpi-avg-score" class="text-2xl font-black text-emerald-950">0 分</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200">
+                <div class="text-sm font-bold text-amber-800">任務三已提交</div>
+                <div id="kpi-m3-count" class="text-2xl font-black text-amber-950">0 份</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="dash-filter-class" onchange="renderTeacherDashboard()" class="p-2.5 rounded-xl border-2 border-slate-300 bg-white font-bold">
+                  <option value="all">全部班級</option>
+                </select>
+                <select id="dash-sort-by" onchange="renderTeacherDashboard()" class="p-2.5 rounded-xl border-2 border-slate-300 bg-white font-bold">
+                  <option value="score">依分數高到低</option>
+                  <option value="seat">依班級座號</option>
+                  <option value="time">依最新活動時間</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="exportStudentsCSV()" class="btn-bouncy px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">
+                  📥 匯出成績 CSV
+                </button>
+                <button id="btn-clear-records" onclick="requestClearRecords()" class="btn-bouncy px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 font-black">
+                  🗑️ 清除紀錄
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline 2-step Clear Confirmation (No confirm()) -->
+            <div id="clear-confirm-bar" class="hidden p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-black text-rose-900">⚠️ 確定要清除目前所有學生進度與簡答紀錄嗎？此動作無法復原。</span>
+              <div class="flex gap-2">
+                <button onclick="confirmClearRecords()" class="btn-bouncy px-4 py-1.5 rounded-xl bg-rose-600 text-white font-black">確認清除</button>
+                <button onclick="cancelClearRecords()" class="btn-bouncy px-4 py-1.5 rounded-xl bg-white border-2 border-slate-300 font-black">取消</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead class="bg-slate-100 text-slate-800 font-black">
+                  <tr>
+                    <th class="p-3">班級／座號</th>
+                    <th class="p-3">姓名</th>
+                    <th class="p-3">總分</th>
+                    <th class="p-3">NBA</th>
+                    <th class="p-3">地形／照片</th>
+                    <th class="p-3">偵探／資源</th>
+                    <th class="p-3">最後更新</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-students-tbody" class="divide-y divide-slate-200 bg-white font-bold"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Dash Tab 3: Mission 3 Short Answer Wall -->
+          <div id="tdash-wall" class="tdash-panel hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-slate-800">💬 學生「任務三：神秘地理線索推理」作答即時牆</div>
+              <button id="btn-anon-wall" onclick="toggleWallAnonymous()" class="btn-bouncy px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border-2 border-indigo-300 font-black">
+                🕶️ 匿名投影模式：關閉
+              </button>
+            </div>
+            <div id="teacher-wall-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -964,8 +1073,9 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /* =====================================================================
-       0. OPTIONAL FIREBASE CONFIGURATION (貼上您的 6 行設定值即解鎖雲端同步)
+       0. OPTIONAL FIREBASE & TEACHER CONFIGURATION
        ===================================================================== */
+    const TEACHER_PASSWORD = 'NA-geo';
     const CUSTOM_FIREBASE_CONFIG = {
       apiKey: "",
       authDomain: "",
@@ -981,19 +1091,29 @@
     let lang = 'zh';
     let totalScore = 0;
     let currentTab = 'tab-nba';
+    let currentClimateMode = 'atlas';
+    let currentClimateCity = 'bellingham';
+    let currentResourceView = 'us';
+
     let isTeacher = false;
     let isSyncBroadcasting = false;
+    let isStudentTabLocked = false;
+    let isWallAnonymous = false;
+    let firebaseStatus = 'offline'; // 'connected' | 'offline' | 'error'
     let db = null;
-    let studentProfile = { cls: '', seat: '', name: '訪客探險者' };
+    let studentsUnsubscribe = null;
+    let teacherStudentsCache = [];
+    let syncProgressTimer = null;
+
+    const LOCAL_STORAGE_KEY = 'na_explorer_student_v1';
+    let studentProfile = { cls: '', seat: '', name: '訪客探險者', lastAnswer: '' };
     let platformPreference = 'auto'; // 'auto' | 'web' | 'mobile' | 'whiteboard'
 
-    // Detect the most suitable platform layout automatically
     function detectPlatformMode() {
       const w = window.innerWidth;
       const isCoarseTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       const hasMultiTouch = (navigator.maxTouchPoints || 0) > 1;
       if (w < 640) return 'mobile';
-      // Large touchscreen display (interactive whiteboard) or 4K/ultrawide classroom display
       if ((w >= 1680 && (isCoarseTouch || hasMultiTouch)) || w >= 2200) return 'whiteboard';
       return 'web';
     }
@@ -1043,6 +1163,14 @@
       return copy;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function showToast(msg, type = 'info') {
       const el = document.getElementById('toast-box');
       if (!el) return;
@@ -1054,9 +1182,43 @@
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
+    function saveLocalStudentState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+          profile: studentProfile,
+          totalScore
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalStudentState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.profile) {
+          studentProfile = { ...studentProfile, ...parsed.profile };
+          if (studentProfile.cls || studentProfile.seat || (studentProfile.name && studentProfile.name !== '訪客探險者')) {
+            document.getElementById('student-badge').textContent = `${studentProfile.cls} ${studentProfile.seat}號 ${studentProfile.name}`.trim();
+          }
+          const cEl = document.getElementById('stu-class');
+          const sEl = document.getElementById('stu-seat');
+          const nEl = document.getElementById('stu-name');
+          if (cEl) cEl.value = studentProfile.cls || '';
+          if (sEl) sEl.value = studentProfile.seat || '';
+          if (nEl) nEl.value = studentProfile.name === '訪客探險者' ? '' : (studentProfile.name || '');
+        }
+        if (typeof parsed.totalScore === 'number') {
+          totalScore = parsed.totalScore;
+          document.getElementById('total-score-display').textContent = totalScore;
+        }
+      } catch (e) {}
+    }
+
     function addScore(pts) {
       totalScore += pts;
       document.getElementById('total-score-display').textContent = totalScore;
+      saveLocalStudentState();
       syncStudentProgress();
     }
 
@@ -1082,7 +1244,6 @@
        3. DATA DEFINITIONS (ALL MODULES)
        ===================================================================== */
 
-    // --- Module 0: 9 NBA Teams (Accurate Land Coordinates) ---
     const NBA_TEAMS = [
       {
         id: 'pistons', emoji: '⚙️', name: '底特律活塞隊', en: 'Detroit Pistons', city: '底特律', cat: '產業',
@@ -1149,9 +1310,7 @@
       }
     ];
 
-    // --- Module 1: 3D Terrain Landmarks (Major shown in overview; Sub shown only when focused!) ---
     const LANDMARKS = [
-      // Major backbone landmarks (Always visible in overview & respective focus)
       { id: 'rockies', region: 'west', level: 'major', name: '落磯山脈', lat: 43.5, lng: -109.5, color: '#B45309',
         desc: '板塊擠壓隆起的新褶曲山脈，地勢高聳陡峭，是北美洲東西水系的分水嶺，並強烈阻擋太平洋西風水氣。' },
       { id: 'greatlakes', region: 'central', level: 'major', name: '五大湖區', lat: 45.2, lng: -84.8, color: '#0284C7',
@@ -1161,7 +1320,6 @@
       { id: 'appalachian', region: 'east', level: 'major', name: '阿帕拉契山脈', lat: 37.5, lng: -80.2, color: '#1D4ED8',
         desc: '古老褶曲山脈，經長期風化侵蝕而低緩圓潤，內部蘊藏豐富煤礦，山麓河谷提供早期水力與交通通道。' },
 
-      // West Sub-landforms (Appear ONLY when West Focus is active!)
       { id: 'columbia', region: 'west', level: 'sub', name: '哥倫比亞高原', lat: 46.2, lng: -118.8, color: '#9A3412',
         desc: '位於美國西北部，由大規模裂隙式玄武岩熔岩流層層堆疊而成的火山熔岩高原，土壤肥沃且水力充沛。' },
       { id: 'centralvalley', region: 'west', level: 'sub', name: '加州中部谷地', lat: 37.2, lng: -120.5, color: '#15803D',
@@ -1171,13 +1329,11 @@
       { id: 'colorado_plateau', region: 'west', level: 'sub', name: '科羅拉多高原', lat: 36.4, lng: -110.2, color: '#C2410C',
         desc: '位於美國西南部，由廣大水平沉積岩受地殼整體抬升形成；經科羅拉多河數百萬年強烈下切，造就舉世聞名的大峽谷景觀。' },
 
-      // Central Sub-landform (Appears ONLY when Central Focus is active!)
       { id: 'glacier_extent', region: 'central', level: 'sub', name: '大陸冰河影響範圍', lat: 41.5, lng: -95.0, color: '#0891B2',
         desc: '更新世大陸冰河最南曾覆蓋至北緯 40° 附近（約俄亥俄河與密蘇里河一帶），在北方留下冰蝕湖群，在南方堆積厚層肥沃冰磧土與黃土。' },
       { id: 'mississippi_delta', region: 'central', level: 'sub', name: '密西西比河三角洲', lat: 27.5, lng: -88.5, color: '#0D9488',
         desc: '密西西比河攜帶大量泥沙注入墨西哥灣，在出海口堆積成鳥足狀三角洲；地勢低平、濕地密布，兼具重要航運港口與油氣資源。' },
 
-      // East Sub-landforms (Appear ONLY when East Focus is active!)
       { id: 'erie_canal', region: 'east', level: 'sub', name: '阿帕拉契山北段伊利運河', lat: 44.4, lng: -77.5, color: '#0369A1',
         desc: '利用阿帕拉契山北段的低緩冰河谷口開鑿而成，直接連通五大湖與哈得孫河，讓內陸農礦產品得以直達紐約港出海！' },
       { id: 'u_valley', region: 'east', level: 'sub', name: '冰河 U 型谷（哈得孫河谷）', lat: 40.9, lng: -69.0, color: '#4338CA',
@@ -1186,7 +1342,7 @@
 
     const REGION_STRUCTURED_INFO = {
       west: {
-        title: '⛰️ 西部：年輕高峻山地與高原谷地',
+        title: '⛰️ 西部高山盆地',
         color: 'amber',
         points: [
           '地質：太平洋板塊與北美板塊擠壓，地殼活躍、多火山地震與金屬礦藏。',
@@ -1195,7 +1351,7 @@
         ]
       },
       central: {
-        title: '🌾 中部：廣闊大平原與冰河湖群',
+        title: '🌾 中部平原',
         color: 'emerald',
         points: [
           '地質：古老結晶陸塊與廣大沉積盆地，蘊藏石油、天然氣與頁岩油。',
@@ -1204,7 +1360,7 @@
         ]
       },
       east: {
-        title: '⚓ 東部：古老低緩山地與沿岸平原',
+        title: '⚓ 東部低山',
         color: 'sky',
         points: [
           '地質：古老褶曲山脈經長期侵蝕變緩，蘊藏豐富煤礦資源。',
@@ -1214,21 +1370,20 @@
       }
     };
 
-    // --- Module 1: 6 National Parks (Verified Wikimedia Special:FilePath URLs + Fallback) ---
     const PARKS = [
-      { id: 'rocky', name: '落磯山國家公園', lat: 40.3428, lng: -105.6836, region: '西部高山',
+      { id: 'rocky', name: '落磯山國家公園', lat: 40.3428, lng: -105.6836, region: '西部高山盆地',
         desc: '高聳冰蝕角峰、高山冰斗湖與凍原生態，展現落磯山脈年輕陡峭的高山景觀。',
         img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mills_Lake,_Glacier_Gorge,_Rocky_Mountain_National_Park,_Colorado_-_panoramio.jpg?width=640' },
-      { id: 'yellowstone', name: '黃石國家公園', lat: 44.4280, lng: -110.5885, region: '西部火山熱點',
+      { id: 'yellowstone', name: '黃石國家公園', lat: 44.4280, lng: -110.5885, region: '西部高山盆地',
         desc: '位於超級火山熱點上，擁有老忠實間歇泉與大稜鏡溫泉等地熱奇觀。',
         img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Morning_Glory_Pool_-_Upper_Geyser_Basin_of_Yellowstone_National_Park_-_Wyoming,_USA_-_25_June_2010.jpg?width=640' },
-      { id: 'grandcanyon', name: '大峽谷國家公園', lat: 36.1069, lng: -112.1129, region: '西部科羅拉多高原',
+      { id: 'grandcanyon', name: '大峽谷國家公園', lat: 36.1069, lng: -112.1129, region: '西部高山盆地',
         desc: '科羅拉多河數百萬年深切高原岩層，清晰呈現億萬年水平沉積岩地質歷史。',
         img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Canyon_National_Park_South_Rim_-_Panorama_from_Moran_Point_4941_(7290025068).jpg?width=640' },
-      { id: 'badlands', name: '惡地國家公園', lat: 43.8554, lng: -102.3397, region: '中部大平原',
+      { id: 'badlands', name: '惡地國家公園', lat: 43.8554, lng: -102.3397, region: '中部平原',
         desc: '乾燥草原區軟質沉積岩受暴雨流水劇烈侵蝕，形成溝壑縱橫的崎嶇惡地地貌。',
         img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Differentially_eroded_siliciclastic_sedimentary_rocks_(White_River_Group,_Tertiary;_White_River_Badlands,_South_Dakota,_USA)_9.jpg?width=640' },
-      { id: 'smoky', name: '大煙山國家公園', lat: 35.6118, lng: -83.4895, region: '東部阿帕拉契山',
+      { id: 'smoky', name: '大煙山國家公園', lat: 35.6118, lng: -83.4895, region: '東部低山',
         desc: '古老低緩山脈覆蓋茂密溫帶森林，林木蒸散形成如煙霧繚繞的壯麗山嵐。',
         img: 'https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Great_Smoky_Mountains_from_Crest_of_Newfound_Gap_Road,_Great_Smoky_Mountains_National_Park_at_North_Carolina-Tennessee_Border_(5810389499).jpg?width=640' },
       { id: 'everglades', name: '大沼澤地國家公園', lat: 25.2866, lng: -80.8987, region: '東南沿海濕地',
@@ -1245,7 +1400,6 @@
       { id: 't6', target: 'east', text: '北段具冰河 U 型谷與伊利運河，串聯五大湖與大西洋良港' }
     ];
 
-    // --- Module 2: 7 Representative Cities ---
     const CITIES = [
       {
         id: 'barrow', name: '巴羅（烏特恰維克）', en: 'Barrow (Utqiaġvik)', lat: 71.2906, lng: -156.7886,
@@ -1321,20 +1475,19 @@
       '墨西哥灣暖流增溫增濕'
     ];
 
-    // --- Module 3: Hazards, Rain Shadow & Mission 3 ---
     const HAZARDS_DATA = [
       {
         id: 'hz1', season: '❄️ 冬季：極地寒潮與暴風雪',
         question: '為何北美冬季極地冷氣團能一路直衝墨西哥灣，甚至讓南方結冰？',
         options: [
-          { text: '中部大平原南北敞開，缺乏東西向山脈阻擋冷空氣南下', ok: true },
+          { text: '中部平原南北敞開，缺乏東西向山脈阻擋冷空氣南下', ok: true },
           { text: '墨西哥灣暖流在冬季突然轉向南方消失', ok: false },
           { text: '落磯山脈呈現東西走向，把冷空氣全部導向南方', ok: false }
         ]
       },
       {
         id: 'hz2', season: '🌪️ 春夏：龍捲風走廊',
-        question: '美國中部大平原成為全球龍捲風最頻繁區域的主要原因為何？',
+        question: '美國中部平原成為全球龍捲風最頻繁區域的主要原因為何？',
         options: [
           { text: '北方乾冷氣團與南方暖濕氣團在平坦平原劇烈交會對流', ok: true },
           { text: '太平洋海嘯衝入內陸引發強風', ok: false },
@@ -1384,16 +1537,15 @@
       '「我們這裡夏秋常要做好防颱（防颶風）準備，雨量特別集中在夏季，冬天卻相當溫暖，是許多北方退休長輩避寒的勝地！」'
     ];
 
-    // --- Module 4: Resource Sites & Conceptual Quiz ---
     const RESOURCE_SITES = {
       oil: { title: '石油', tag: '化石能源', geo: '主要分布於中南部平坦沉積盆地、沿海大陸棚、西岸沉積谷地與高緯極地沿岸，由古代海洋生物遺骸經高溫高壓轉化形成。', impact: '支撐美國龐大交通運輸與石化工業，沿海分布亦有利於煉油與海運輸出。' },
-      coal: { title: '煤礦', tag: '化石能源', geo: '廣泛分布於東部古老低緩山脈、中部平原與西部山麓盆地，由古代茂密森林埋藏碳化而成。', impact: '早期與湖區鐵礦結合，透過便捷水運帶動東北部重工業與鋼鐵業起飛。' },
-      gas: { title: '天然氣', tag: '潔淨化石能源', geo: '常與石油伴生於中南部平原盆地、沿海與東部古老山地西側的沉積岩層中。', impact: '成為發電與冬季供暖的重要能源，減少燃煤碳排放。' },
-      shale: { title: '頁岩油', tag: '新興能源革命', geo: '廣泛封存於中部廣大平原盆地、東部山麓與西部高原的緻密頁岩層中，透過水力壓裂技術開採。', impact: '使美國從能源進口國躍升為全球最大產油與天然氣生產國之一，重塑全球能源版圖！' },
-      gold_silver: { title: '金・銀', tag: '貴金屬礦產', geo: '高度集中於西部板塊擠壓與岩漿熱液活動劇烈的高山與高原區（含極地山區）。', impact: '19 世紀曾引發大規模淘金潮，加速西部開發與跨洲鐵路建設。' },
+      coal: { title: '煤礦', tag: '化石能源', geo: '廣泛分布於東部低山、中部平原與西部山麓盆地，由古代茂密森林埋藏碳化而成。', impact: '早期與湖區鐵礦結合，透過便捷水運帶動東北部重工業與鋼鐵業起飛。' },
+      gas: { title: '天然氣', tag: '潔淨化石能源', geo: '常與石油伴生於中部平原盆地、沿海與東部低山西側的沉積岩層中。', impact: '成為發電與冬季供暖的重要能源，減少燃煤碳排放。' },
+      shale: { title: '頁岩油', tag: '新興能源革命', geo: '廣泛封存於中部平原盆地、東部山麓與西部高原的緻密頁岩層中，透過水力壓裂技術開採。', impact: '使美國從能源進口國躍升為全球最大產油與天然氣生產國之一，重塑全球能源版圖！' },
+      gold_silver: { title: '金・銀', tag: '貴金屬礦產', geo: '高度集中於西部高山盆地（含極地山區），因板塊擠壓與岩漿熱液活動劇烈而成礦。', impact: '19 世紀曾引發大規模淘金潮，加速西部開發與跨洲鐵路建設。' },
       copper: { title: '銅', tag: '工業金屬', geo: '集中於西南部乾燥高原與山區，與古代火山岩漿侵入作用密切相關。', impact: '為電力傳輸、電子產品與再生能源設備不可或缺的關鍵原料。' },
       iron: { title: '鐵', tag: '鋼鐵基礎', geo: '主要分布於東北部古老結晶陸塊與湖泊周邊，蘊藏量極為豐富。', impact: '可藉由大型淡水湖水運低成本運往東部煤礦區，促成傳統汽車與鋼鐵工業帶。' },
-      other_minerals: { title: '鉛(Pb)・鈾(U)・鋁鐵礦(Bx)・磷(P)', tag: '多元工業礦產', geo: '鉛與鈾多位於西部高山與高原地帶；鋁鐵礦分布於中南部暖濕低地；磷礦則集中於東南部沿海沉積平原。', impact: '分別支援電池、核能發電、航太輕金屬與農業化肥等關鍵產業。' }
+      other_minerals: { title: '鉛(Pb)・鈾(U)・鋁鐵礦(Bx)・磷(P)', tag: '多元工業礦產', geo: '鉛與鈾多位於西部高山盆地；鋁鐵礦分布於中南部暖濕低地；磷礦則集中於東南部沿海沉積平原。', impact: '分別支援電池、核能發電、航太輕金屬與農業化肥等關鍵產業。' }
     };
 
     const M4_QUESTIONS = [
@@ -1401,8 +1553,8 @@
         id: 'q1',
         q: '觀察上方礦產分布圖，金、銀、銅、鈾等金屬礦產高度集中在美國哪一個地形區？原因為何？',
         options: [
-          { text: '西部高山與高原區；因板塊擠壓、火山與岩漿熱液活動活躍', ok: true },
-          { text: '中部平坦沖積平原；因河流下游泥沙沖積所形成', ok: false },
+          { text: '西部高山盆地；因板塊擠壓、火山與岩漿熱液活動活躍', ok: true },
+          { text: '中部平原；因河流下游泥沙沖積所形成', ok: false },
           { text: '東南部沿海低平濕地；因颶風與海水倒灌堆積而成', ok: false }
         ]
       },
@@ -1410,7 +1562,7 @@
         id: 'q2',
         q: '觀察圖中「煤礦」與「鐵」的空間分布，美國早期重工業與鋼鐵業最容易在哪裡興起？',
         options: [
-          { text: '東北部湖區與古老低山一帶，結合豐富煤鐵與大型湖泊水運優勢', ok: true },
+          { text: '東北部湖區與東部低山一帶，結合豐富煤鐵與大型湖泊水運優勢', ok: true },
           { text: '西南部乾燥沙漠區，因為日照充足且完全無河湖阻礙', ok: false },
           { text: '高緯極地凍原區，因為人口密度最高且全年不結冰', ok: false }
         ]
@@ -1419,7 +1571,7 @@
         id: 'q3',
         q: '從圖中大面積分布的「石油」、「天然氣」與「頁岩油」可知，這些能源主要位於哪種地質地形環境？',
         options: [
-          { text: '中南部廣大平原沉積盆地與沿海大陸棚的沉積岩層中', ok: true },
+          { text: '中部平原沉積盆地與沿海大陸棚的沉積岩層中', ok: true },
           { text: '西部海拔超過 4,000 公尺的年輕冰河角峰頂端', ok: false },
           { text: '僅分布在太平洋海底火山口周圍', ok: false }
         ]
@@ -1442,6 +1594,11 @@
     let mapsInitialized = { nba: false, topo: false, climate: false, resource: false };
 
     function switchTab(tabId, fromSync = false) {
+      if (!fromSync && !isTeacher && isStudentTabLocked) {
+        showToast('🔒 老師目前鎖定課堂同步導覽，請先跟隨老師畫面喔！');
+        return;
+      }
+
       currentTab = tabId;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById(tabId);
@@ -1466,7 +1623,9 @@
         window.dispatchEvent(new Event('resize'));
       }, 60);
 
-      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState({ tab: tabId });
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
+      syncStudentProgress();
     }
 
     function refreshAllLeafletMaps() {
@@ -1664,52 +1823,49 @@
     let ambientLight3D, dirLight3D;
     let terrainMode = '3d';
     let currentFocusRegion = 'overview';
-    let gestureMode3D = 'pan'; // 'pan' or 'rotate'
+    let gestureMode3D = 'pan';
     let camState = { targetX: -2.4, targetZ: 11.8, dist: 142, theta: 0, phi: 0.72 };
     let targetCam = { ...camState };
     let labelElements3D = [];
 
-    // Web Mercator tile grid for North America satellite basemap & real DEM (z = 5, x = 4..10, y = 9..13)
     const TERRAIN_TILE_Z = 5;
     const TERRAIN_X_MIN = 4;
-    const TERRAIN_X_CNT = 7;  // -135°W to -56.25°W
+    const TERRAIN_X_CNT = 7;
     const TERRAIN_Y_MIN = 9;
-    const TERRAIN_Y_CNT = 5;  // 61.61°N to 21.94°N
+    const TERRAIN_Y_CNT = 5;
     const TERRAIN_PLANE_W = 140;
     const TERRAIN_PLANE_H = 100;
 
-    // Offscreen canvas storing real Terrarium DEM elevation tiles
     let demCanvas = null;
     let demCtx = null;
     let demPixels = null;
     let demLoadedCount = 0;
 
-    // Glacier southern boundary coordinates
     const GLACIER_PTS = [
       [48.2, -116.5], [47.5, -108.0], [45.0, -101.5], [41.5, -96.2],
       [39.0, -92.5], [38.2, -88.0], [39.2, -84.5], [40.8, -80.2], [41.0, -74.0]
     ];
 
-    // Mississippi River main stem coordinates (Lake Itasca -> Mississippi River Delta)
+    // High-accuracy Mississippi River main stem coordinates (Lake Itasca -> Mississippi River Delta)
     const MISSISSIPPI_RIVER_PTS = [
-      [47.24, -95.21], [44.98, -93.26], [42.50, -90.66], [41.52, -90.57],
-      [38.63, -90.19], [37.00, -89.18], [35.15, -90.05], [32.35, -90.88],
-      [30.45, -91.18], [29.95, -90.07], [29.15, -89.25]
+      [47.24, -95.21], [46.50, -94.20], [45.56, -94.16], [44.98, -93.26],
+      [44.45, -92.27], [43.81, -91.24], [42.50, -90.66], [41.52, -90.57],
+      [40.40, -91.38], [39.71, -91.36], [38.63, -90.19], [37.70, -89.52],
+      [37.00, -89.18], [36.05, -89.62], [35.15, -90.05], [34.20, -90.65],
+      [33.41, -91.15], [32.35, -90.88], [31.56, -91.41], [30.45, -91.18],
+      [29.95, -90.07], [29.45, -89.62], [29.15, -89.25]
     ];
 
-    // Erie Canal route coordinates (Lake Erie / Buffalo -> Mohawk Valley -> Albany)
     const ERIE_CANAL_PTS = [
       [42.89, -78.88], [43.16, -77.61], [43.05, -76.15],
       [43.10, -75.23], [42.81, -73.94], [42.65, -73.75]
     ];
 
-    // Hudson River Glacial U-shaped Valley coordinates (Albany -> New York Harbor)
     const U_VALLEY_PTS = [
       [42.65, -73.75], [42.25, -73.79], [41.70, -73.92],
       [41.39, -73.96], [40.70, -74.02]
     ];
 
-    // Exact Web Mercator (lat, lng) -> 3D plane (x, z)
     function latLngTo3D(lat, lng) {
       const n = Math.pow(2, TERRAIN_TILE_Z);
       const tx = ((lng + 180) / 360) * n;
@@ -1723,21 +1879,32 @@
       };
     }
 
-    // Sample real-world elevation (in 3D scene units) from loaded AWS Terrarium DEM tiles
+    // Smooth bilinear interpolation sampling from real AWS Terrarium DEM tiles
     function sampleRealElevationByXZ(vx, vz) {
       if (!demPixels || !demCanvas) return 0;
       const u = Math.max(0, Math.min(0.9999, vx / TERRAIN_PLANE_W + 0.5));
       const v = Math.max(0, Math.min(0.9999, vz / TERRAIN_PLANE_H + 0.5));
-      const px = Math.floor(u * demCanvas.width);
-      const py = Math.floor(v * demCanvas.height);
-      const idx = (py * demCanvas.width + px) * 4;
-      const r = demPixels[idx];
-      const g = demPixels[idx + 1];
-      const b = demPixels[idx + 2];
-      // Terrarium formula: meters = (R * 256 + G + B / 256) - 32768
-      const meters = (r * 256 + g + b / 256) - 32768;
+      const fx = u * (demCanvas.width - 1);
+      const fy = v * (demCanvas.height - 1);
+      const x0 = Math.floor(fx), y0 = Math.floor(fy);
+      const x1 = Math.min(demCanvas.width - 1, x0 + 1);
+      const y1 = Math.min(demCanvas.height - 1, y0 + 1);
+      const tx = fx - x0, ty = fy - y0;
+
+      const decode = (px, py) => {
+        const idx = (py * demCanvas.width + px) * 4;
+        const m = (demPixels[idx] * 256 + demPixels[idx + 1] + demPixels[idx + 2] / 256) - 32768;
+        return m > 0 ? m : 0;
+      };
+
+      const m00 = decode(x0, y0);
+      const m10 = decode(x1, y0);
+      const m01 = decode(x0, y1);
+      const m11 = decode(x1, y1);
+      const top = m00 + (m10 - m00) * tx;
+      const bot = m01 + (m11 - m01) * tx;
+      const meters = top + (bot - top) * ty;
       if (meters <= 0) return 0;
-      // Natural 1.5x vertical exaggeration so mountain relief is clear without looking spiky
       return Math.min(10.5, (meters / 620) * 1.5);
     }
 
@@ -1746,19 +1913,26 @@
       return sampleRealElevationByXZ(p.x, p.z);
     }
 
-    // Build a smooth 3D tube mesh draped along geographic coordinates
+    // Densely drape 3D tube along real DEM terrain relief so rivers hug every undulation
     function createDrapedTubeMesh(pts, radius, color, yOffset) {
-      const vecs = pts.map(([lat, lng]) => {
+      const planVecs = pts.map(([lat, lng]) => {
         const p = latLngTo3D(lat, lng);
-        return new THREE.Vector3(p.x, sampleRealElevationByXZ(p.x, p.z) + yOffset, p.z);
+        return new THREE.Vector3(p.x, 0, p.z);
       });
-      const curve = new THREE.CatmullRomCurve3(vecs);
-      const geo = new THREE.TubeGeometry(curve, Math.max(24, pts.length * 8), radius, 8, false);
+      const planCurve = new THREE.CatmullRomCurve3(planVecs);
+      const sampleCount = Math.max(48, pts.length * 10);
+      const drapedPts = [];
+      for (let i = 0; i <= sampleCount; i++) {
+        const pt = planCurve.getPoint(i / sampleCount);
+        const h = sampleRealElevationByXZ(pt.x, pt.z);
+        drapedPts.push(new THREE.Vector3(pt.x, h + yOffset, pt.z));
+      }
+      const drapedCurve = new THREE.CatmullRomCurve3(drapedPts);
+      const geo = new THREE.TubeGeometry(drapedCurve, sampleCount, radius, 8, false);
       const mat = new THREE.MeshBasicMaterial({ color });
       return new THREE.Mesh(geo, mat);
     }
 
-    // Create or refresh the 3D Mississippi River, Erie Canal, and Glacial U-shaped Valley meshes
     function rebuild3DWaterways() {
       if (!threeScene) return;
       [mississippiRiverMesh, erieCanalMesh, uValleyMesh].forEach(m => {
@@ -1769,9 +1943,9 @@
         }
       });
 
-      mississippiRiverMesh = createDrapedTubeMesh(MISSISSIPPI_RIVER_PTS, 0.36, 0x38BDF8, 0.45);
-      erieCanalMesh = createDrapedTubeMesh(ERIE_CANAL_PTS, 0.34, 0xFACC15, 0.52);
-      uValleyMesh = createDrapedTubeMesh(U_VALLEY_PTS, 0.48, 0x818CF8, 0.46);
+      mississippiRiverMesh = createDrapedTubeMesh(MISSISSIPPI_RIVER_PTS, 0.34, 0x38BDF8, 0.24);
+      erieCanalMesh = createDrapedTubeMesh(ERIE_CANAL_PTS, 0.34, 0xFACC15, 0.32);
+      uValleyMesh = createDrapedTubeMesh(U_VALLEY_PTS, 0.46, 0x818CF8, 0.28);
 
       mississippiRiverMesh.visible = (currentFocusRegion === 'overview' || currentFocusRegion === 'central');
       erieCanalMesh.visible = (currentFocusRegion === 'east');
@@ -1782,7 +1956,6 @@
       threeScene.add(uValleyMesh);
     }
 
-    // Apply loaded real DEM pixel buffer to 3D terrain mesh, glacier line, waterways, and label heights
     function applyDEMToTerrainMesh() {
       if (!terrainMesh || !demCtx || !demCanvas) return;
       try {
@@ -1801,34 +1974,29 @@
       pos.needsUpdate = true;
       geo.computeVertexNormals();
 
-      // Update Continental Glacier line heights to hug the real topography
       if (glacialLine) {
         const gPos = glacialLine.geometry.attributes.position;
         GLACIER_PTS.forEach(([lat, lng], idx) => {
           const p = latLngTo3D(lat, lng);
-          gPos.setXYZ(idx, p.x, sampleRealElevationByXZ(p.x, p.z) + 0.7, p.z);
+          gPos.setXYZ(idx, p.x, sampleRealElevationByXZ(p.x, p.z) + 0.55, p.z);
         });
         gPos.needsUpdate = true;
         glacialLine.computeLineDistances();
       }
 
-      // Re-drape river, canal, and U-shaped valley onto updated DEM heights
       rebuild3DWaterways();
 
-      // Update 3D landmark label base elevations
       labelElements3D.forEach(item => {
         item.pos.y = sampleRealElevationByXZ(item.pos.x, item.pos.z);
       });
     }
 
-    // Load real AWS Open Data Terrarium DEM tiles matching the exact satellite tile grid
     function loadRealDEMTiles() {
-      const demTileSize = 128; // Downscaled per tile for fast canvas readback & smooth mesh normals
+      const demTileSize = 128;
       demCanvas = document.createElement('canvas');
       demCanvas.width = TERRAIN_X_CNT * demTileSize;
       demCanvas.height = TERRAIN_Y_CNT * demTileSize;
       demCtx = demCanvas.getContext('2d', { willReadFrequently: true });
-      // Initialize with sea-level encoding (R=128, G=0, B=0 -> 0m)
       demCtx.fillStyle = 'rgb(128, 0, 0)';
       demCtx.fillRect(0, 0, demCanvas.width, demCanvas.height);
 
@@ -1854,15 +2022,12 @@
       }
     }
 
-    // Build stitched real satellite basemap texture (ESRI World Imagery with Physical fallback)
     function createSatelliteBasemapTexture(renderer) {
       const tileSize = 256;
       const canvas = document.createElement('canvas');
       canvas.width = TERRAIN_X_CNT * tileSize;
       canvas.height = TERRAIN_Y_CNT * tileSize;
       const ctx = canvas.getContext('2d');
-
-      // Deep ocean placeholder while satellite tiles stream in
       ctx.fillStyle = '#0C3559';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1892,7 +2057,6 @@
           img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${TERRAIN_TILE_Z}/${ty}/${tx}`;
         }
       }
-
       return texture;
     }
 
@@ -1913,14 +2077,12 @@
       container.innerHTML = '';
       container.appendChild(threeRenderer.domElement);
 
-      // Dynamic lighting: crisp relief shading in 3D mode, completely flat/unshaded true satellite colors in 2D mode
       ambientLight3D = new THREE.AmbientLight(0xffffff, 0.58);
       threeScene.add(ambientLight3D);
       dirLight3D = new THREE.DirectionalLight(0xfff7ed, 0.95);
       dirLight3D.position.set(-95, 65, 45);
       threeScene.add(dirLight3D);
 
-      // Build High-Resolution Terrain Geometry aligned to Mercator Satellite Basemap & Real DEM
       const segX = 240, segZ = 180;
       const geo = new THREE.PlaneGeometry(TERRAIN_PLANE_W, TERRAIN_PLANE_H, segX, segZ);
       geo.rotateX(-Math.PI / 2);
@@ -1934,29 +2096,22 @@
       terrainMesh = new THREE.Mesh(geo, mat);
       threeScene.add(terrainMesh);
 
-      // Build Pleistocene Continental Glacier Southern Boundary Line (Draped dynamically onto real DEM)
       const lineVerts = GLACIER_PTS.map(([lat, lng]) => {
         const p = latLngTo3D(lat, lng);
-        return new THREE.Vector3(p.x, 0.7, p.z);
+        return new THREE.Vector3(p.x, 0.55, p.z);
       });
       const lineGeo = new THREE.BufferGeometry().setFromPoints(lineVerts);
       const lineMat = new THREE.LineDashedMaterial({ color: 0x38BDF8, dashSize: 2.5, gapSize: 1.5, linewidth: 3 });
       glacialLine = new THREE.Line(lineGeo, lineMat);
       glacialLine.computeLineDistances();
-      glacialLine.visible = false; // Visible ONLY when Central Focus is active
+      glacialLine.visible = false;
       threeScene.add(glacialLine);
 
-      // Build Mississippi River, Erie Canal, and Hudson Glacial U-shaped Valley
       rebuild3DWaterways();
-
-      // Build HTML Overlay Labels for Landmarks
       build3DLabels();
       setup3DTouchAndPointer(container);
-
-      // Load Real North America DEM Elevation Tiles
       loadRealDEMTiles();
 
-      // ResizeObserver for Responsive Rotation / Fullscreen
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(() => {
           const nw = container.clientWidth;
@@ -1969,7 +2124,6 @@
         }).observe(container);
       }
 
-      // Start Animation Loop
       function animate() {
         requestAnimationFrame(animate);
         camState.targetX += (targetCam.targetX - camState.targetX) * 0.12;
@@ -1978,7 +2132,6 @@
         camState.theta += (targetCam.theta - camState.theta) * 0.12;
         camState.phi += (targetCam.phi - camState.phi) * 0.12;
 
-        // Smoothly transition between true flat 2D satellite view (no normal shading artifacts) and real 3D relief
         const targetYScale = terrainMode === '3d' ? 1.0 : 0.0001;
         terrainMesh.scale.y += (targetYScale - terrainMesh.scale.y) * 0.14;
         const overlayYScale = Math.max(0.05, terrainMesh.scale.y);
@@ -2035,7 +2188,6 @@
       const tempV = new THREE.Vector3();
 
       labelElements3D.forEach(item => {
-        // Show major backbone landmarks in overview; show sub-landforms ONLY in their focused region!
         const visible = currentFocusRegion === 'overview'
           ? item.lm.level === 'major'
           : item.lm.region === currentFocusRegion;
@@ -2108,7 +2260,7 @@
       }, { passive: false });
     }
 
-    function setTerrainMode(mode) {
+    function setTerrainMode(mode, fromSync = false) {
       terrainMode = mode;
       document.getElementById('btn-mode-2d').className = 'btn-bouncy px-4 py-2 rounded-2xl font-black border-2 ' +
         (mode === '2d' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-300');
@@ -2117,6 +2269,8 @@
       document.getElementById('btn-3d-gesture').style.display = mode === '3d' ? 'inline-flex' : 'none';
       targetCam.phi = mode === '3d' ? 0.72 : 0.08;
       if (mode === '2d') targetCam.theta = 0;
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
     }
 
     function toggle3DGestureMode() {
@@ -2128,7 +2282,7 @@
       targetCam.dist = Math.max(48, Math.min(220, targetCam.dist * factor));
     }
 
-    function focusTerrainRegion(region) {
+    function focusTerrainRegion(region, fromSync = false) {
       currentFocusRegion = region;
       document.querySelectorAll('.focus-btn').forEach(btn => {
         const active = btn.getAttribute('data-focus') === region;
@@ -2146,23 +2300,26 @@
         const c = latLngTo3D(40.0, -97.0);
         targetCam = { targetX: c.x, targetZ: c.z, dist: 142, theta: 0, phi: terrainMode === '3d' ? 0.72 : 0.05 };
         document.getElementById('focus-card-title').textContent = '🌎 北美三大地形全覽：西高、中低、東緩';
-        document.getElementById('focus-card-desc').textContent = '北美洲地形呈現明顯的「南北縱列」分布：西部為年輕高峻的落磯山脈與山間高原谷地、中部為寬廣平坦的密西西比河平原與冰蝕五大湖區、東部為古老低緩的阿帕拉契山脈與大西洋沿岸平原。';
+        document.getElementById('focus-card-desc').textContent = '北美洲地形呈現明顯的「南北縱列」分布：西部高山盆地包含年輕高峻的落磯山脈與山間高原谷地、中部平原為寬廣平坦的密西西比河平原與冰蝕五大湖區、東部低山則為古老低緩的阿帕拉契山脈與大西洋沿岸平原。';
       } else if (region === 'west') {
         const c = latLngTo3D(41.0, -114.0);
         targetCam = { targetX: c.x, targetZ: c.z, dist: 90, theta: -0.22, phi: terrainMode === '3d' ? 0.68 : 0.05 };
-        document.getElementById('focus-card-title').textContent = '⛰️ 西部聚焦：落磯山脈、哥倫比亞高原、加州中部谷地、大鹽湖盆地與科羅拉多高原';
+        document.getElementById('focus-card-title').textContent = '⛰️ 西部高山盆地：落磯山脈、哥倫比亞高原、加州中部谷地、大鹽湖盆地與科羅拉多高原';
         document.getElementById('focus-card-desc').textContent = '點擊地圖上各標示牌可查看地形特徵與成因。';
       } else if (region === 'central') {
         const c = latLngTo3D(38.8, -90.5);
         targetCam = { targetX: c.x, targetZ: c.z, dist: 102, theta: 0.05, phi: terrainMode === '3d' ? 0.68 : 0.05 };
-        document.getElementById('focus-card-title').textContent = '🌾 中部聚焦：五大湖區、密西西比河主河道與三角洲、大陸冰河影響範圍';
+        document.getElementById('focus-card-title').textContent = '🌾 中部平原：五大湖區、密西西比河主河道與三角洲、大陸冰河影響範圍';
         document.getElementById('focus-card-desc').textContent = '呈現密西西比河主河道、出海口三角洲與更新世大陸冰河影響南界。';
       } else if (region === 'east') {
         const c = latLngTo3D(40.5, -77.5);
         targetCam = { targetX: c.x, targetZ: c.z, dist: 84, theta: 0.22, phi: terrainMode === '3d' ? 0.68 : 0.05 };
-        document.getElementById('focus-card-title').textContent = '⚓ 東部聚焦：阿帕拉契山脈、北段伊利運河與冰河 U 型谷';
+        document.getElementById('focus-card-title').textContent = '⚓ 東部低山：阿帕拉契山脈、北段伊利運河與冰河 U 型谷';
         document.getElementById('focus-card-desc').textContent = '呈現伊利運河河道與冰河 U 型谷，展現連通五大湖與紐約港的關鍵交通構造。';
       }
+
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
     }
 
     function renderRegionStructuredCards() {
@@ -2198,7 +2355,6 @@
       parksMap.fitBounds(bounds, { padding: [45, 45] });
     }
 
-    // --- Practice 1: Landform Matching (Shuffled) ---
     let selectedTopoCardId = null;
     let solvedTopoCount = 0;
 
@@ -2244,7 +2400,6 @@
       }
     }
 
-    // --- Practice 2: National Park Photo Match (Shuffled Left & Right) ---
     let selectedPhotoId = null;
     let matchedPhotos = new Set();
 
@@ -2331,7 +2486,6 @@
       createBaseTileLayer().addTo(climateMap);
       createBoundaryOverlay().addTo(climateMap);
 
-      // Draw 500mm Isohyet (~100°W)
       L.polyline([[49, -100], [42, -100], [35, -100], [26, -98]], {
         color: '#0369A1', weight: 3.5, dashArray: '8 8'
       }).addTo(climateMap).bindPopup('💧 500mm 等雨量線（約西經 100°）：以東較濕潤、以西半乾燥至乾燥');
@@ -2345,11 +2499,11 @@
         interactive: false
       }).addTo(climateMap);
 
-      // Draw 4 Ocean Currents with accurately centered & tangent SVG directional arrows and non-overlapping labels
+      // 4 Ocean Currents (Gulf Stream positioned per reference image: Yucatan -> Straits of Florida -> NE Atlantic)
       const currents = [
         { name: '阿拉斯加暖流', warm: true, pts: [[48, -133], [54, -138], [58.5, -145]], labelPt: [52.2, -143.5] },
         { name: '加利福尼亞涼流', warm: false, pts: [[44, -128], [36, -125], [27, -119]], labelPt: [30.2, -126.5] },
-        { name: '墨西哥灣暖流', warm: true, pts: [[24.2, -81.0], [26.2, -79.4], [31.5, -77.8], [36.5, -72.8], [39.6, -63.5]], labelPt: [37.4, -69.5] },
+        { name: '墨西哥灣暖流', warm: true, pts: [[21.8, -86.5], [23.6, -84.0], [23.9, -81.2], [25.5, -79.2], [28.5, -77.5], [32.0, -75.0], [35.5, -72.0]], labelPt: [29.8, -73.2] },
         { name: '拉布拉多寒流', warm: false, pts: [[62.0, -59.0], [56.5, -55.5], [51.5, -51.0], [46.8, -49.5], [42.8, -51.5]], labelPt: [53.2, -55.0] }
       ];
 
@@ -2363,7 +2517,6 @@
         const col = c.warm ? '#EF4444' : '#2563EB';
         L.polyline(c.pts, { color: col, weight: 5, opacity: 0.9 }).addTo(climateMap);
 
-        // Place accurately centered SVG arrows along the current path (mid & end)
         const midIdx = Math.floor(c.pts.length / 2);
         const arrowSpecs = [
           { pt: c.pts[midIdx], deg: getCurrentBearingDeg(c.pts[midIdx - 1], c.pts[midIdx]) },
@@ -2378,7 +2531,6 @@
           }).addTo(climateMap);
         });
 
-        // Dedicated non-overlapping label position for each ocean current
         const lbl = `<div style="display:inline-block;width:max-content;transform:translate(-50%,-50%);background:${col};color:#fff;padding:3px 10px;border-radius:9999px;font-size:12px;font-weight:900;white-space:nowrap;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.28);">${c.name}</div>`;
         L.marker(c.labelPt, {
           icon: L.divIcon({ className: '', html: lbl, iconSize: [0, 0], iconAnchor: [0, 0] }),
@@ -2386,11 +2538,9 @@
         }).addTo(climateMap);
       });
 
-      // Build 5 Toggleable Atmospheric / Air Mass Layers (Hidden by default)
       buildClimateAtmosphericLayers();
       renderClimateLayerControls();
 
-      // Per-city label offset styles to guarantee zero overlap between cities, currents, and air masses
       const CITY_LABEL_POS = {
         barrow: 'left:30px;top:4px;',
         yellowknife: 'right:30px;top:4px;',
@@ -2401,7 +2551,6 @@
         jacksonville: 'right:30px;top:4px;'
       };
 
-      // Add 7 Representative City Markers using pushpin SVG + directional non-overlapping label
       const bounds = [];
       CITIES.forEach(city => {
         bounds.push([city.lat, city.lng]);
@@ -2422,14 +2571,12 @@
       });
       climateMap.fitBounds(bounds, { padding: [45, 45] });
 
-      // Initialize Atlas City Pills & Default City
       renderAtlasCityPills();
-      selectAtlasCity('bellingham');
+      selectAtlasCity(currentClimateCity, true);
       initDetectiveMode();
     }
 
     function buildClimateAtmosphericLayers() {
-      // 1. Subtropical High (~30°N)
       const gHigh = L.layerGroup();
       L.rectangle([[24, -148], [34, -55]], { color: '#D97706', weight: 2, dashArray: '8 6', fillColor: '#F59E0B', fillOpacity: 0.16 }).addTo(gHigh);
       [[27.5, -138, '☀️ 太平洋高壓 (H)'], [29.5, -62, '☀️ 大西洋高壓 (H)']].forEach(([la, ln, txt]) => {
@@ -2437,7 +2584,6 @@
       });
       climateOverlayGroups.subtropical_high = gHigh;
 
-      // 2. Westerlies (40°N–60°N)
       const gWest = L.layerGroup();
       L.rectangle([[40, -148], [58, -58]], { color: '#0284C7', weight: 2, dashArray: '8 6', fillColor: '#38BDF8', fillOpacity: 0.14 }).addTo(gWest);
       [[47.5, -138], [51.5, -112], [48.5, -74]].forEach(([la, ln]) => {
@@ -2445,20 +2591,17 @@
       });
       climateOverlayGroups.westerlies = gWest;
 
-      // 3. Subpolar Low (~60°N)
       const gLow = L.layerGroup();
       L.rectangle([[58, -158], [67, -55]], { color: '#4F46E5', weight: 2, dashArray: '8 6', fillColor: '#6366F1', fillOpacity: 0.16 }).addTo(gLow);
       L.marker([63.0, -140], { icon: L.divIcon({ className: '', html: `<div style="display:inline-block;width:max-content;transform:translate(-50%,-50%);background:#4338CA;color:#fff;padding:4px 10px;border-radius:10px;font-weight:900;white-space:nowrap;border:2px solid #fff;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,0.28);">🌀 極圈氣旋帶 (L)</div>`, iconSize: [0, 0] }) }).addTo(gLow);
       climateOverlayGroups.subpolar_low = gLow;
 
-      // 4. Continental Polar Air Mass (cP)
       const gCP = L.layerGroup();
       L.circle([60, -98], { radius: 820000, color: '#0891B2', weight: 3, fillColor: '#22D3EE', fillOpacity: 0.25 }).addTo(gCP);
       L.polyline([[59, -98], [48, -96], [36, -95]], { color: '#0891B2', weight: 6, dashArray: '10 6' }).addTo(gCP);
       L.marker([60, -98], { icon: L.divIcon({ className: '', html: `<div style="display:inline-block;width:max-content;transform:translate(-50%,-50%);background:#0E7490;color:#fff;padding:4px 10px;border-radius:10px;font-weight:900;white-space:nowrap;border:2px solid #fff;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,0.28);">❄️ 極地大陸冷氣團 (cP) ▼</div>`, iconSize: [0, 0] }) }).addTo(gCP);
       climateOverlayGroups.cp_air = gCP;
 
-      // 5. Maritime Tropical Air Mass (Atlantic mT)
       const gMT = L.layerGroup();
       L.circle([25.5, -70.5], { radius: 720000, color: '#E11D48', weight: 3, fillColor: '#FB7185', fillOpacity: 0.25 }).addTo(gMT);
       L.polyline([[26.5, -72.5], [32.0, -79.5], [37.5, -86.0]], { color: '#E11D48', weight: 6, dashArray: '10 6' }).addTo(gMT);
@@ -2497,7 +2640,8 @@
       renderClimateLayerControls();
     }
 
-    function setClimateMode(mode) {
+    function setClimateMode(mode, fromSync = false) {
+      currentClimateMode = mode;
       document.getElementById('climate-atlas-panel').classList.toggle('hidden', mode !== 'atlas');
       document.getElementById('climate-detective-panel').classList.toggle('hidden', mode !== 'detective');
       document.getElementById('btn-climate-atlas').className = 'btn-bouncy px-4 py-2 rounded-2xl font-black border-2 ' +
@@ -2505,6 +2649,8 @@
       document.getElementById('btn-climate-detective').className = 'btn-bouncy px-4 py-2 rounded-2xl font-black border-2 ' +
         (mode === 'detective' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-300');
       if (mode === 'detective') renderCurrentDetectiveCase();
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
     }
 
     function renderAtlasCityPills() {
@@ -2515,9 +2661,10 @@
       ).join('');
     }
 
-    function selectAtlasCity(cityId) {
+    function selectAtlasCity(cityId, fromSync = false) {
       const city = CITIES.find(c => c.id === cityId);
       if (!city) return;
+      currentClimateCity = cityId;
 
       document.querySelectorAll('[id^="city-pill-"]').forEach(b => {
         const active = b.id === 'city-pill-' + cityId;
@@ -2538,6 +2685,8 @@
       `;
 
       atlasChart = drawClimograph('climograph-canvas', atlasChart, city);
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
     }
 
     function drawClimograph(canvasId, prevChart, city) {
@@ -2563,7 +2712,6 @@
       });
     }
 
-    // --- Climate Detective Challenge (Shuffled) ---
     function initDetectiveMode() {
       detCases = shuffleArray(CITIES);
       detIdx = 0;
@@ -2584,7 +2732,7 @@
         `<button onclick="pickDetCity('${c.id}')" id="det-city-${c.id}" class="btn-bouncy px-3.5 py-2 rounded-xl font-black border-2 bg-white border-slate-300">${c.name.split('（')[0]}</button>`
       ).join('');
 
-      document.getElementById('det-cause-options').innerHTML = shuffleArray(ALL_CAUSE_TAGS).map((tag, i) =>
+      document.getElementById('det-cause-options').innerHTML = shuffleArray(ALL_CAUSE_TAGS).map(tag =>
         `<button onclick="toggleDetCause(this, '${tag.replace(/'/g, "\\'")}')" class="btn-bouncy px-3.5 py-2 rounded-xl font-bold border-2 bg-white border-slate-300 text-left">${tag}</button>`
       ).join('');
     }
@@ -2643,7 +2791,7 @@
     }
 
     /* =====================================================================
-       8. MODULE 3: HAZARDS, RAIN SHADOW & MISSION 3 (ALL SHUFFLED)
+       8. MODULE 3: HAZARDS, RAIN SHADOW & MISSION 3
        ===================================================================== */
     let selectedRainTagId = null;
 
@@ -2667,13 +2815,11 @@
         `;
       }).join('');
 
-      // Rain Shadow Tags (Shuffled)
       const pool = document.getElementById('rain-tags-pool');
       pool.innerHTML = shuffleArray(RAIN_TAGS).map(t =>
         `<button id="rtag-${t.id}" onclick="pickRainTag(${t.id})" class="btn-bouncy px-4 py-3 rounded-2xl bg-white border-2 border-sky-400 font-bold text-slate-800 shadow-xs">${t.text}</button>`
       ).join('');
 
-      // Rain Shadow MCQs (Shuffled options)
       document.getElementById('m2-mcq-container').innerHTML = M2_MCQS.map(q => {
         const opts = shuffleArray(q.options);
         return `
@@ -2748,10 +2894,12 @@
         showToast('請先寫下你的地理推論再提交喔！', 'err');
         return;
       }
+      studentProfile.lastAnswer = ans;
+      saveLocalStudentState();
       addScore(15);
       document.getElementById('mission3-status').textContent = '✅ 已記錄您的地理推論！';
       showToast('📤 提交成功！已獲得 15 分！', 'ok');
-      syncStudentProgress(ans);
+      syncStudentProgress(ans, true);
     }
 
     /* =====================================================================
@@ -2771,11 +2919,11 @@
       // 1. Shale Oil Polygons (Brown Dashed Hatch)
       const gShale = L.layerGroup();
       const shalePolys = [
-        [[48.5, -104.5], [48.5, -101.2], [46.5, -101.0], [46.5, -104.5]], // Northern Plains
-        [[43.0, -110.5], [43.0, -107.0], [38.5, -107.5], [38.5, -110.5]], // Western Plateau
-        [[43.5, -86.5], [43.5, -82.5], [39.5, -83.0], [39.5, -87.0]],    // Great Lakes Basin
-        [[42.5, -80.5], [42.5, -75.5], [37.5, -81.0], [38.5, -83.0]],    // Eastern Foothills
-        [[36.5, -103.0], [36.5, -94.0], [28.0, -97.5], [31.0, -104.0]]   // South-Central Basin
+        [[48.5, -104.5], [48.5, -101.2], [46.5, -101.0], [46.5, -104.5]],
+        [[43.0, -110.5], [43.0, -107.0], [38.5, -107.5], [38.5, -110.5]],
+        [[43.5, -86.5], [43.5, -82.5], [39.5, -83.0], [39.5, -87.0]],
+        [[42.5, -80.5], [42.5, -75.5], [37.5, -81.0], [38.5, -83.0]],
+        [[36.5, -103.0], [36.5, -94.0], [28.0, -97.5], [31.0, -104.0]]
       ];
       shalePolys.forEach(coords => {
         L.polygon(coords, { color: '#8C5319', weight: 2, className: 'shale-hatch-poly' })
@@ -2786,10 +2934,10 @@
       // 2. Coal Polygons (Light Lavender-Blue #B5C7E8)
       const gCoal = L.layerGroup();
       const coalPolys = [
-        [[41.5, -81.5], [41.0, -76.5], [35.0, -83.5], [37.0, -85.5]], // East
-        [[40.5, -90.5], [40.5, -87.0], [37.2, -87.5], [37.2, -90.5]], // Central-East
-        [[46.5, -107.5], [46.5, -102.5], [42.5, -103.5], [42.5, -107.5]], // West-North
-        [[38.0, -111.5], [38.0, -108.5], [35.5, -108.5], [35.5, -111.5]]  // Southwest
+        [[41.5, -81.5], [41.0, -76.5], [35.0, -83.5], [37.0, -85.5]],
+        [[40.5, -90.5], [40.5, -87.0], [37.2, -87.5], [37.2, -90.5]],
+        [[46.5, -107.5], [46.5, -102.5], [42.5, -103.5], [42.5, -107.5]],
+        [[38.0, -111.5], [38.0, -108.5], [35.5, -108.5], [35.5, -111.5]]
       ];
       coalPolys.forEach(coords => {
         L.polygon(coords, { color: '#64748B', weight: 1.5, fillColor: '#B5C7E8', fillOpacity: 0.72 })
@@ -2800,10 +2948,10 @@
       // 3. Oil Polygons (Blue-Gray #7B8C99)
       const gOil = L.layerGroup();
       const oilPolys = [
-        [[33.5, -103.5], [33.5, -100.0], [30.5, -100.5], [30.5, -103.5]], // South-Central
-        [[30.2, -96.5], [30.2, -89.5], [28.2, -90.0], [28.2, -96.5]],     // Gulf Coast
-        [[36.5, -120.5], [36.5, -118.8], [34.2, -118.5], [34.2, -120.2]], // West Coast Valley
-        [[70.8, -152.0], [70.8, -146.5], [69.2, -146.5], [69.2, -152.0]]  // Alaska North Slope
+        [[33.5, -103.5], [33.5, -100.0], [30.5, -100.5], [30.5, -103.5]],
+        [[30.2, -96.5], [30.2, -89.5], [28.2, -90.0], [28.2, -96.5]],
+        [[36.5, -120.5], [36.5, -118.8], [34.2, -118.5], [34.2, -120.2]],
+        [[70.8, -152.0], [70.8, -146.5], [69.2, -146.5], [69.2, -152.0]]
       ];
       oilPolys.forEach(coords => {
         L.polygon(coords, { color: '#475569', weight: 1.5, fillColor: '#7B8C99', fillOpacity: 0.78 })
@@ -2824,7 +2972,7 @@
       });
       resourceGroups.gas = gGas.addTo(resourceMap);
 
-      // 5. Mineral Symbols (Gold Bar, Silver Bar, Copper Ingot, Iron Ingot, Pb, Bx, P, U)
+      // 5. Mineral Symbols
       const gMinerals = L.layerGroup();
       const goldSVG = `<svg width="32" height="20" viewBox="0 0 36 22"><polygon points="6,4 30,4 34,18 2,18" fill="#FACC15" stroke="#854D0E" stroke-width="2"/></svg>`;
       const silverSVG = `<svg width="32" height="20" viewBox="0 0 36 22"><polygon points="6,4 30,4 34,18 2,18" fill="#E2E8F0" stroke="#475569" stroke-width="2"/></svg>`;
@@ -2850,15 +2998,19 @@
       });
       resourceGroups.minerals = gMinerals.addTo(resourceMap);
 
-      focusResourceView('us');
+      focusResourceView(currentResourceView, true);
       renderResourceLegend();
       renderM4Questions();
     }
 
-    function focusResourceView(which) {
-      if (!resourceMap) return;
-      if (which === 'us') resourceMap.fitBounds([[24.2, -125.0], [49.2, -66.8]], { padding: [20, 20] });
-      else resourceMap.setView([64.5, -150.0], 4);
+    function focusResourceView(which, fromSync = false) {
+      currentResourceView = which;
+      if (resourceMap) {
+        if (which === 'us') resourceMap.fitBounds([[24.2, -125.0], [49.2, -66.8]], { padding: [20, 20] });
+        else resourceMap.setView([64.5, -150.0], 4);
+      }
+      if (!fromSync && isTeacher && isSyncBroadcasting) broadcastTeacherState();
+      updateDashboardSyncPreview();
     }
 
     function renderResourceLegend() {
@@ -2920,85 +3072,402 @@
     function markM4Solved(qid) {
       m4SolvedSet.add(qid);
       document.getElementById('m4-score').textContent = m4SolvedSet.size;
+      syncStudentProgress();
     }
 
     /* =====================================================================
-       10. LOGIN, TEACHER DASHBOARD & OPTIONAL FIREBASE LIVE SYNC
+       10. UPGRADED TEACHER DASHBOARD & FIREBASE REALTIME SYNC
        ===================================================================== */
+    function updateFirebaseStatusUI(status) {
+      firebaseStatus = status;
+      const pill = document.getElementById('fb-conn-pill');
+      const note = document.getElementById('firebase-status-note');
+      if (status === 'connected') {
+        if (pill) {
+          pill.textContent = '🟢 雲端同步連線中';
+          pill.className = 'px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300';
+        }
+        if (note) note.textContent = '🟢 Firebase 已連線：全班即時同步與進度收集運作中';
+      } else if (status === 'error') {
+        if (pill) {
+          pill.textContent = '🔴 雲端連線異常';
+          pill.className = 'px-3 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-900 border border-rose-300';
+        }
+        if (note) note.textContent = '🔴 Firebase 連線失敗，請檢查設定值或網路狀態';
+      } else {
+        if (pill) {
+          pill.textContent = '🟡 單機模式';
+          pill.className = 'px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-900 border border-amber-300';
+        }
+        if (note) note.textContent = '🟡 單機模式';
+      }
+    }
+
     function initFirebaseIfConfigured() {
       try {
         if (CUSTOM_FIREBASE_CONFIG.apiKey && typeof firebase !== 'undefined') {
-          firebase.initializeApp(CUSTOM_FIREBASE_CONFIG);
+          if (!firebase.apps.length) firebase.initializeApp(CUSTOM_FIREBASE_CONFIG);
           firebase.auth().signInAnonymously().catch(() => {});
           db = firebase.firestore();
+          updateFirebaseStatusUI('connected');
+
           db.collection('na_sync').doc('live').onSnapshot(snap => {
             if (!snap.exists || isTeacher) return;
-            const data = snap.data();
-            const banner = document.getElementById('sync-student-banner');
-            if (data.active) {
-              banner.classList.remove('hidden');
-              if (data.tab && data.tab !== currentTab) switchTab(data.tab, true);
-            } else {
-              banner.classList.add('hidden');
-            }
-          });
+            applyIncomingTeacherSync(snap.data());
+          }, () => updateFirebaseStatusUI('error'));
+        } else {
+          updateFirebaseStatusUI('offline');
         }
-      } catch (e) {}
+      } catch (e) {
+        updateFirebaseStatusUI('error');
+      }
     }
 
-    function broadcastTeacherState(payload) {
-      if (!db) return;
-      db.collection('na_sync').doc('live').set({ active: isSyncBroadcasting, ...payload, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+    function applyIncomingTeacherSync(data) {
+      const banner = document.getElementById('sync-student-banner');
+      if (!data || !data.active) {
+        isStudentTabLocked = false;
+        if (banner) banner.classList.add('hidden');
+        return;
+      }
+
+      isStudentTabLocked = !!data.lockStudentTabs;
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.textContent = isStudentTabLocked
+          ? '🔒 老師正在同步導覽中（已鎖定分頁切換），畫面將自動跟隨老師'
+          : '📡 老師正在同步導覽中，您的畫面將自動跟隨老師切換';
+      }
+
+      if (data.tab && data.tab !== currentTab) switchTab(data.tab, true);
+
+      setTimeout(() => {
+        if (data.tab === 'tab-topo') {
+          if (data.terrainMode && data.terrainMode !== terrainMode) setTerrainMode(data.terrainMode, true);
+          if (data.terrainRegion && data.terrainRegion !== currentFocusRegion) focusTerrainRegion(data.terrainRegion, true);
+        } else if (data.tab === 'tab-climate') {
+          if (data.climateMode && data.climateMode !== currentClimateMode) setClimateMode(data.climateMode, true);
+          if (data.climateCity && data.climateCity !== currentClimateCity) selectAtlasCity(data.climateCity, true);
+        } else if (data.tab === 'tab-resources') {
+          if (data.resourceView && data.resourceView !== currentResourceView) focusResourceView(data.resourceView, true);
+        }
+      }, 160);
     }
 
-    function syncStudentProgress(shortAns = '') {
-      if (!db || !studentProfile.name) return;
-      const docId = `${studentProfile.cls || '000'}_${studentProfile.seat || '00'}_${studentProfile.name}`;
-      db.collection('na_students').doc(docId).set({
-        ...studentProfile,
+    function getTeacherBroadcastPayload(extra = {}) {
+      return {
+        active: isSyncBroadcasting,
+        lockStudentTabs: isStudentTabLocked,
+        tab: currentTab,
+        terrainMode,
+        terrainRegion: currentFocusRegion,
+        climateMode: currentClimateMode,
+        climateCity: currentClimateCity,
+        resourceView: currentResourceView,
+        updatedAt: Date.now(),
+        ...extra
+      };
+    }
+
+    function broadcastTeacherState(extra = {}) {
+      updateDashboardSyncPreview();
+      if (!db || !isTeacher) return;
+      db.collection('na_sync').doc('live').set(getTeacherBroadcastPayload(extra), { merge: true }).catch(() => {});
+    }
+
+    function updateDashboardSyncPreview() {
+      const el = document.getElementById('dash-sync-preview');
+      if (!el) return;
+      const tabNames = {
+        'tab-nba': '🏀 NBA 地理密碼',
+        'tab-topo': '🏔️ 三大地形與 3D 衛星',
+        'tab-climate': '🌦️ 氣候圖鑑與偵探',
+        'tab-hazards': '🌪️ 極端災害與雨影',
+        'tab-resources': '⛏️ 豐富的自然資源'
+      };
+      const regNames = { overview: '全覽', west: '西部高山盆地', central: '中部平原', east: '東部低山' };
+      const cityObj = CITIES.find(c => c.id === currentClimateCity);
+      el.textContent = `分頁：${tabNames[currentTab] || currentTab} ｜ 地形：${terrainMode.toUpperCase()}・${regNames[currentFocusRegion]} ｜ 氣候：${currentClimateMode === 'atlas' ? '圖鑑' : '偵探'}・${cityObj ? cityObj.name.split('（')[0] : ''} ｜ 資源：${currentResourceView === 'us' ? '美國本土' : '阿拉斯加'}`;
+    }
+
+    function buildStudentProgressPayload(shortAns = '') {
+      return {
+        cls: studentProfile.cls || '未填班級',
+        seat: studentProfile.seat || '--',
+        name: studentProfile.name || '訪客探險者',
         score: totalScore,
-        lastAnswer: shortAns || undefined,
+        nbaCount: unlockedNbaIds.size,
+        topoCount: solvedTopoCount,
+        photoCount: matchedPhotos.size,
+        detCount: detSolved.size,
+        m4Count: m4SolvedSet.size,
+        currentTab,
+        lastAnswer: shortAns || studentProfile.lastAnswer || '',
         updatedAt: Date.now()
-      }, { merge: true }).catch(() => {});
+      };
     }
 
-    function openLoginModal() { document.getElementById('login-modal').classList.remove('hidden'); }
-    function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+    function syncStudentProgress(shortAns = '', immediate = false) {
+      const exec = () => {
+        const payload = buildStudentProgressPayload(shortAns);
+        if (db && studentProfile.name) {
+          const safeId = `${payload.cls}_${payload.seat}_${payload.name}`.replace(/[\/\.\#\$\[\]]/g, '_');
+          db.collection('na_students').doc(safeId).set(payload, { merge: true }).catch(() => {});
+        } else if (isTeacher) {
+          teacherStudentsCache = [payload];
+          renderTeacherDashboard();
+        }
+      };
+
+      clearTimeout(syncProgressTimer);
+      if (immediate) exec();
+      else syncProgressTimer = setTimeout(exec, 600);
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      updateDashboardSyncPreview();
+      if (isTeacher) renderTeacherDashboard();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+      cancelClearRecords();
+    }
 
     function saveStudentProfile() {
       studentProfile.cls = document.getElementById('stu-class').value.trim();
       studentProfile.seat = document.getElementById('stu-seat').value.trim();
       studentProfile.name = document.getElementById('stu-name').value.trim() || '探險家';
-      document.getElementById('student-badge').textContent = `${studentProfile.cls} ${studentProfile.seat}號 ${studentProfile.name}`;
-      syncStudentProgress();
+      document.getElementById('student-badge').textContent = `${studentProfile.cls} ${studentProfile.seat}號 ${studentProfile.name}`.trim();
+      saveLocalStudentState();
+      syncStudentProgress('', true);
       closeLoginModal();
       showToast(`👋 歡迎 ${studentProfile.name} 開始北美自然探險！`, 'ok');
     }
 
     function loginTeacher() {
       const pwd = document.getElementById('teacher-pwd').value.trim();
-      if (pwd === '1234') {
+      if (pwd === TEACHER_PASSWORD) {
         isTeacher = true;
+        document.getElementById('teacher-auth-row').classList.add('hidden');
         document.getElementById('teacher-panel').classList.remove('hidden');
         document.getElementById('btn-sync-toggle').classList.remove('hidden');
-        document.getElementById('firebase-status-note').textContent = db
-          ? '🟢 已連線雲端資料庫，可即時同步全班畫面並接收作答。'
-          : '🟡 目前為單機模式（尚未連線雲端資料庫）。';
+        document.getElementById('login-modal-card').classList.replace('max-w-2xl', 'max-w-5xl');
+        updateFirebaseStatusUI(firebaseStatus);
+        updateDashboardSyncPreview();
+        subscribeTeacherStudents();
         showToast('👩‍🏫 教師後台登入成功！', 'ok');
       } else {
         showToast('❌ 教師密碼錯誤，請重新輸入', 'err');
       }
     }
 
+    function subscribeTeacherStudents() {
+      if (studentsUnsubscribe) {
+        studentsUnsubscribe();
+        studentsUnsubscribe = null;
+      }
+      if (db) {
+        studentsUnsubscribe = db.collection('na_students').onSnapshot(snap => {
+          teacherStudentsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderTeacherDashboard();
+        }, () => updateFirebaseStatusUI('error'));
+      } else {
+        teacherStudentsCache = [buildStudentProgressPayload()];
+        renderTeacherDashboard();
+      }
+    }
+
+    function switchTeacherDashTab(tab) {
+      document.querySelectorAll('.tdash-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tdash-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tdash-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tdash') === tab;
+        btn.className = 'tdash-btn btn-bouncy px-4 py-2 rounded-xl font-black ' +
+          (active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      });
+      renderTeacherDashboard();
+    }
+
     function toggleTeacherSync() {
       if (!isTeacher) return;
       isSyncBroadcasting = !isSyncBroadcasting;
-      const btn = document.getElementById('btn-sync-toggle');
-      btn.textContent = isSyncBroadcasting ? '📡 同步學生畫面：廣播中' : '📡 同步學生畫面：關閉';
-      btn.className = 'btn-bouncy px-4 py-2 rounded-2xl text-white font-black shadow-sm ' +
+
+      const headerBtn = document.getElementById('btn-sync-toggle');
+      headerBtn.textContent = isSyncBroadcasting ? '📡 同步學生畫面：廣播中' : '📡 同步學生畫面：關閉';
+      headerBtn.className = 'btn-bouncy px-4 py-2 rounded-2xl text-white font-black shadow-sm ' +
         (isSyncBroadcasting ? 'bg-rose-600 animate-pulse' : 'bg-slate-800');
-      broadcastTeacherState({ tab: currentTab });
-      showToast(isSyncBroadcasting ? '📡 已開啟師生畫面同步！' : '🔓 已關閉同步，學生可自由探索');
+
+      const dashBtn = document.getElementById('dash-btn-sync');
+      if (dashBtn) {
+        dashBtn.className = 'btn-bouncy p-4 rounded-2xl text-white font-black text-left space-y-1 shadow-sm ' +
+          (isSyncBroadcasting ? 'bg-rose-600' : 'bg-slate-800');
+        dashBtn.querySelector('div:first-child').textContent = isSyncBroadcasting ? '📡 同步廣播：開啟中' : '📡 同步廣播：關閉';
+      }
+
+      broadcastTeacherState();
+      showToast(isSyncBroadcasting ? '📡 已開啟師生畫面同步！' : '🔓 已關閉同步，學生可自由探索', 'ok');
+    }
+
+    function toggleLockStudentTabs() {
+      if (!isTeacher) return;
+      isStudentTabLocked = !isStudentTabLocked;
+      const btn = document.getElementById('dash-btn-lock');
+      if (btn) {
+        btn.className = 'btn-bouncy p-4 rounded-2xl border-2 font-black text-left space-y-1 ' +
+          (isStudentTabLocked ? 'bg-rose-100 border-rose-400 text-rose-950' : 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-950');
+        btn.querySelector('div:first-child').textContent = isStudentTabLocked ? '🔒 鎖定學生分頁：已鎖定' : '🔓 鎖定學生分頁：關閉';
+      }
+      if (isSyncBroadcasting) broadcastTeacherState();
+      showToast(isStudentTabLocked ? '🔒 已開啟分頁鎖定（同步廣播時生效）' : '🔓 已解除學生分頁鎖定');
+    }
+
+    function forcePushTeacherState() {
+      if (!isTeacher) return;
+      if (!isSyncBroadcasting) toggleTeacherSync();
+      else broadcastTeacherState({ forcePushAt: Date.now() });
+      showToast('⚡ 已立即推送目前畫面給所有連線學生！', 'ok');
+    }
+
+    function toggleWallAnonymous() {
+      isWallAnonymous = !isWallAnonymous;
+      const btn = document.getElementById('btn-anon-wall');
+      if (btn) btn.textContent = isWallAnonymous ? '🕶️ 匿名投影模式：開啟' : '🕶️ 匿名投影模式：關閉';
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherDashboard() {
+      if (!isTeacher) return;
+      const list = [...teacherStudentsCache];
+
+      // Update class filter options
+      const filterEl = document.getElementById('dash-filter-class');
+      const prevCls = filterEl ? filterEl.value : 'all';
+      if (filterEl) {
+        const classes = Array.from(new Set(list.map(s => s.cls || '未填班級'))).sort();
+        filterEl.innerHTML = `<option value="all">全部班級 (${list.length})</option>` +
+          classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        filterEl.value = classes.includes(prevCls) ? prevCls : 'all';
+      }
+
+      const activeCls = filterEl ? filterEl.value : 'all';
+      const filtered = activeCls === 'all' ? list : list.filter(s => (s.cls || '未填班級') === activeCls);
+
+      // Sort
+      const sortBy = document.getElementById('dash-sort-by')?.value || 'score';
+      filtered.sort((a, b) => {
+        if (sortBy === 'score') return (b.score || 0) - (a.score || 0);
+        if (sortBy === 'seat') return `${a.cls || ''}_${String(a.seat || '').padStart(3, '0')}`.localeCompare(`${b.cls || ''}_${String(b.seat || '').padStart(3, '0')}`);
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      // KPIs
+      const avg = filtered.length ? Math.round(filtered.reduce((acc, s) => acc + (s.score || 0), 0) / filtered.length) : 0;
+      const m3Cnt = filtered.filter(s => s.lastAnswer && s.lastAnswer.trim()).length;
+      document.getElementById('kpi-stu-count').textContent = `${filtered.length} 人`;
+      document.getElementById('kpi-avg-score').textContent = `${avg} 分`;
+      document.getElementById('kpi-m3-count').textContent = `${m3Cnt} 份`;
+
+      // Progress Table
+      const tbody = document.getElementById('teacher-students-tbody');
+      if (tbody) {
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">目前尚無學生紀錄</td></tr>`;
+        } else {
+          tbody.innerHTML = filtered.map(s => {
+            const tStr = s.updatedAt ? new Date(s.updatedAt).toLocaleTimeString('zh-TW', { hour12: false }) : '--';
+            return `
+              <tr class="hover:bg-sky-50/50">
+                <td class="p-3">${escapeHtml(s.cls || '--')} / ${escapeHtml(s.seat || '--')}</td>
+                <td class="p-3 font-black text-slate-900">${escapeHtml(s.name || '訪客')}</td>
+                <td class="p-3 text-amber-700 font-black">⭐ ${s.score || 0}</td>
+                <td class="p-3">${s.nbaCount || 0} / 9</td>
+                <td class="p-3">${s.topoCount || 0}/6 ・ ${s.photoCount || 0}/6</td>
+                <td class="p-3">${s.detCount || 0}/7 ・ ${s.m4Count || 0}/4</td>
+                <td class="p-3 text-slate-500">${tStr}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Mission 3 Answer Wall
+      const wall = document.getElementById('teacher-wall-grid');
+      if (wall) {
+        const answers = filtered.filter(s => s.lastAnswer && s.lastAnswer.trim());
+        if (!answers.length) {
+          wall.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 text-center text-slate-500 font-bold">目前尚無學生提交「任務三：地理推論」作答</div>`;
+        } else {
+          wall.innerHTML = answers.map((s, idx) => {
+            const author = isWallAnonymous ? `🕶️ 匿名探險家 #${idx + 1}` : `👤 ${escapeHtml(s.cls || '')} ${escapeHtml(s.seat || '')}號 ${escapeHtml(s.name || '')}`;
+            return `
+              <div class="p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-300 space-y-2">
+                <div class="flex items-center justify-between gap-2 text-sm">
+                  <span class="font-black text-amber-950">${author}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-amber-800 font-black">⭐ ${s.score || 0} 分</span>
+                </div>
+                <p class="text-slate-800 font-bold whitespace-pre-wrap">${escapeHtml(s.lastAnswer)}</p>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function exportStudentsCSV() {
+      if (!teacherStudentsCache.length) {
+        showToast('目前沒有可匯出的學生紀錄喔！', 'err');
+        return;
+      }
+      const headers = ['班級', '座號', '姓名', '總分', 'NBA解鎖(/9)', '地形配對(/6)', '國家公園照片(/6)', '氣候偵探(/7)', '資源讀圖(/4)', '任務三地理推論'];
+      const rows = teacherStudentsCache.map(s => [
+        s.cls || '', s.seat || '', s.name || '', s.score || 0,
+        s.nbaCount || 0, s.topoCount || 0, s.photoCount || 0, s.detCount || 0, s.m4Count || 0,
+        `"${String(s.lastAnswer || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `北美自然探險家_成績紀錄_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 成績 CSV 已開始下載！', 'ok');
+    }
+
+    function requestClearRecords() {
+      document.getElementById('clear-confirm-bar').classList.remove('hidden');
+    }
+
+    function cancelClearRecords() {
+      const bar = document.getElementById('clear-confirm-bar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    async function confirmClearRecords() {
+      cancelClearRecords();
+      if (db) {
+        try {
+          const snap = await db.collection('na_students').get();
+          const batch = db.batch();
+          snap.docs.forEach(doc => batch.delete(doc.ref));
+          await batch.commit();
+          showToast('🗑️ 已清除雲端所有學生進度紀錄！', 'ok');
+        } catch (e) {
+          showToast('❌ 清除失敗，請檢查 Firestore 權限', 'err');
+        }
+      } else {
+        teacherStudentsCache = [];
+        try { localStorage.removeItem(LOCAL_STORAGE_KEY); } catch (e) {}
+        renderTeacherDashboard();
+        showToast('🗑️ 已清除本機預覽紀錄！', 'ok');
+      }
     }
 
     /* =====================================================================
@@ -3006,6 +3475,7 @@
        ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       applyPlatformMode('auto');
+      loadLocalStudentState();
       initFirebaseIfConfigured();
       initNbaMap();
       renderRegionStructuredCards();
