@@ -6,7 +6,7 @@
   <title>北美自然探險家 | North America Nature Explorer</title>
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=GfP75zgrCX51ZukeWhseQzR_VzMwq6PecRo9phw7wEGbPo_DjUiF1Fin7oqX6pkbMDetUR3Z56AfxQH3fpT8-EUbDdeiFIAIR-fZW1M61TnOkKL7m7EfR9WNZZtzrZ3yWZuWtXvDFFLZqF9NcDoIBxE3vAmOK-KZyW7LsGqCcaUuarDvEy6tt7lV5waiHxlWCO6ugv36FC_gWUoYr17xYjNVmPYxbKmvpTb5rPdLCKTrWz7dJnhQ6vH3LxneN-z_E9kH-1B_v6vJrlQmTqxf-tO45InGUiqga7iRSr7_IlPsogQWm4bYqvwGC3Y1r7UhOU1NUPqL0VB0XoofUG-TDuEMoXKPZ9xrnqBOUI9uHC0" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -1874,7 +1874,7 @@
         temps: [12.1, 13.8, 17.0, 20.1, 24.0, 27.1, 28.2, 28.0, 26.0, 21.5, 16.8, 13.1],
         precips: [84, 80, 98, 74, 88, 165, 168, 175, 198, 99, 55, 70],
         features: { zh: '冬季溫和（最冷月高於 10°C）、夏季炎熱潮濕；全年多雨且夏秋降水豐沛。', en: 'Mild winters (>10°C), hot humid summers; abundant rain peaking in summer/autumn.' },
-        causes: { zh: '位居大陸東岸受海風與墨西哥灣暖流增溫增濕，夏秋易受熱帶氣旋（颶風）帶來豪雨。', en: 'East coast onshore winds warmed by the Gulf Stream plus summer/autumn hurricanes.' },
+        causes: { zh: '位居大陸東岸受海洋暖溼氣流(東南風)與墨西哥灣暖流增溫增濕，夏秋易受熱帶氣旋（颶風）帶來豪雨。', en: 'East coast warm moist marine airflow (southeast winds) warmed by the Gulf Stream plus summer/autumn hurricanes.' },
         correctCauses: ['warm_current', 'hurricane']
       }
     };
@@ -2207,6 +2207,9 @@
       renderer.setSize(w, h);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.appendChild(renderer.domElement);
+      renderer.domElement.style.touchAction = 'none';
+      renderer.domElement.style.userSelect = 'none';
+      renderer.domElement.style.webkitUserSelect = 'none';
 
       scene.add(new THREE.AmbientLight(0xffffff, 0.64));
       const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.05);
@@ -2650,6 +2653,7 @@
       };
 
       const onPointerDown = (e) => {
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, shiftKey: e.shiftKey, button: e.button });
         if (activePointers.size === 1) {
           lastCenterX = e.clientX;
@@ -2663,11 +2667,17 @@
       };
 
       const onPointerUp = (e) => {
+        try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (_) {}
         activePointers.delete(e.pointerId);
         if (activePointers.size === 1) {
           const rem = Array.from(activePointers.values())[0];
           lastCenterX = rem.x;
           lastCenterY = rem.y;
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastCenterX = (pts[0].x + pts[1].x) * 0.5;
+          lastCenterY = (pts[0].y + pts[1].y) * 0.5;
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
         }
       };
 
@@ -2709,9 +2719,12 @@
         desiredRadius = Math.max(3.6, Math.min(24, desiredRadius + e.deltaY * 0.01));
       };
       const onContextMenu = (e) => { if (is3DMode) e.preventDefault(); };
+      const preventTouchDefault = (e) => { e.preventDefault(); };
 
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
       renderer.domElement.addEventListener('contextmenu', onContextMenu);
+      renderer.domElement.addEventListener('touchstart', preventTouchDefault, { passive: false });
+      renderer.domElement.addEventListener('touchmove', preventTouchDefault, { passive: false });
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('pointercancel', onPointerUp);
       window.addEventListener('pointermove', onPointerMove);
