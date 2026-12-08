@@ -410,8 +410,19 @@
           <div class="relative rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-900 h-[330px] sm:h-[400px] md:h-[440px]">
             <div id="map3d-container" class="w-full h-full touch-none"></div>
             <div id="three-labels-layer" class="hidden absolute inset-0 pointer-events-none overflow-hidden"></div>
+            <div id="three-touch-toolbar" class="hidden absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
+              <button id="btn-3d-touch-mode" onclick="toggle3DTouchPanMode()" class="btn-bouncy px-3 py-1.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white border border-white/25 text-xs font-black shadow-md backdrop-blur-xs">
+                🔄 單指：旋轉（點切平移）
+              </button>
+              <button onclick="zoomMap3D(-2.2)" aria-label="Zoom In" class="btn-bouncy w-8 h-8 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white border border-white/25 text-sm font-black shadow-md backdrop-blur-xs flex items-center justify-center">
+                ＋
+              </button>
+              <button onclick="zoomMap3D(2.2)" aria-label="Zoom Out" class="btn-bouncy w-8 h-8 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white border border-white/25 text-sm font-black shadow-md backdrop-blur-xs flex items-center justify-center">
+                －
+              </button>
+            </div>
             <div id="three-hint" class="hidden absolute bottom-2.5 left-2.5 right-2.5 md:right-auto bg-slate-900/80 text-white text-[10px] sm:text-[11px] font-bold px-3 py-1.5 rounded-xl md:rounded-full backdrop-blur-xs pointer-events-none">
-              🖱️ 2D 平面模式：左鍵拖曳平移｜滾輪縮放｜點右上角「切換 3D 立體地形」檢視立體起伏
+              🖱️ 2D 平面模式：左鍵或單指拖曳平移｜滾輪或雙指縮放｜點右上角「切換 3D 立體地形」檢視立體起伏
             </div>
           </div>
 
@@ -755,6 +766,7 @@
     let lang = 'zh';
     let activeModule = 0;
     let is3DMode = false;
+    let is3DTouchPanMode = false;
     let isFocusCardCollapsed = false;
     let currentFocusType = 'landmark';
     let currentFocusKey = 'overview';
@@ -2180,10 +2192,11 @@
       if (hintEl) {
         hintEl.classList.remove('hidden');
         hintEl.textContent = is3DMode
-          ? (lang === 'zh' ? '🖱️ 3D 立體模式：左鍵旋轉視角｜Shift+拖曳平移｜滾輪縮放' : '🖱️ 3D Mode: Drag to rotate | Shift+Drag to pan | Scroll to zoom')
-          : (lang === 'zh' ? '🖱️ 2D 平面模式：左鍵拖曳平移｜滾輪縮放｜點右上角「切換 3D 立體地形」檢視立體起伏' : '🖱️ 2D Flat Mode: Drag to pan | Scroll to zoom | Click top-right for 3D');
+          ? (lang === 'zh' ? '🖱️ 3D 立體模式：單指旋轉（或點左上切平移）｜雙指滑動平移／捏合縮放｜Shift+拖曳平移' : '🖱️ 3D Mode: 1-finger rotate (or tap top-left to pan) | 2-finger pan/zoom | Shift+Drag pan')
+          : (lang === 'zh' ? '🖱️ 2D 平面模式：左鍵或單指拖曳平移｜滾輪或雙指縮放｜點右上角「切換 3D 立體地形」檢視立體起伏' : '🖱️ 2D Flat Mode: Drag to pan | Pinch/Scroll to zoom | Click top-right for 3D');
       }
       updateMapModeButtonUI();
+      update3DTouchToolbarUI();
 
       const w = container.clientWidth || 800;
       const h = container.clientHeight || 420;
@@ -2626,30 +2639,71 @@
       addTerrainLine(MISSISSIPPI_RIVER_COORDS, 0x60a5fa, 0.03);
       addTerrainLine(ERIE_CANAL_COORDS, 0x22d3ee, 0.035);
 
-      let dragging = false, panning = false, lastX = 0, lastY = 0;
-      const onPointerDown = (e) => {
-        dragging = true;
-        panning = (!is3DMode || e.shiftKey || e.button === 2);
-        lastX = e.clientX;
-        lastY = e.clientY;
+      const activePointers = new Map();
+      let lastCenterX = 0, lastCenterY = 0, lastPinchDist = 0;
+
+      const panByScreenDelta = (dx, dy) => {
+        const panScale = radius * 0.00145;
+        const cosT = Math.cos(theta), sinT = Math.sin(theta);
+        desiredTarget.x = Math.max(-9.5, Math.min(9.5, desiredTarget.x - (dx * cosT + dy * sinT) * panScale));
+        desiredTarget.z = Math.max(-5.8, Math.min(5.8, desiredTarget.z - (-dx * sinT + dy * cosT) * panScale));
       };
-      const onPointerUp = () => { dragging = false; panning = false; };
-      const onPointerMove = (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (panning) {
-          const panScale = radius * 0.0014;
-          const cosT = Math.cos(theta), sinT = Math.sin(theta);
-          desiredTarget.x = Math.max(-9.5, Math.min(9.5, desiredTarget.x - (dx * cosT + dy * sinT) * panScale));
-          desiredTarget.z = Math.max(-5.8, Math.min(5.8, desiredTarget.z - (-dx * sinT + dy * cosT) * panScale));
-        } else {
-          desiredTheta -= dx * 0.006;
-          desiredPhi = Math.max(0.22, Math.min(1.40, desiredPhi - dy * 0.006));
+
+      const onPointerDown = (e) => {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, shiftKey: e.shiftKey, button: e.button });
+        if (activePointers.size === 1) {
+          lastCenterX = e.clientX;
+          lastCenterY = e.clientY;
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastCenterX = (pts[0].x + pts[1].x) * 0.5;
+          lastCenterY = (pts[0].y + pts[1].y) * 0.5;
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
         }
       };
+
+      const onPointerUp = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 1) {
+          const rem = Array.from(activePointers.values())[0];
+          lastCenterX = rem.x;
+          lastCenterY = rem.y;
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        const prev = activePointers.get(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, shiftKey: e.shiftKey || prev.shiftKey, button: prev.button });
+
+        if (activePointers.size === 1) {
+          const dx = e.clientX - lastCenterX;
+          const dy = e.clientY - lastCenterY;
+          lastCenterX = e.clientX;
+          lastCenterY = e.clientY;
+          const shouldPan = !is3DMode || is3DTouchPanMode || e.shiftKey || prev.button === 2;
+          if (shouldPan) {
+            panByScreenDelta(dx, dy);
+          } else {
+            desiredTheta -= dx * 0.006;
+            desiredPhi = Math.max(0.22, Math.min(1.40, desiredPhi - dy * 0.006));
+          }
+        } else if (activePointers.size >= 2) {
+          const pts = Array.from(activePointers.values());
+          const cx = (pts[0].x + pts[1].x) * 0.5;
+          const cy = (pts[0].y + pts[1].y) * 0.5;
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          panByScreenDelta(cx - lastCenterX, cy - lastCenterY);
+          if (lastPinchDist > 10 && dist > 10) {
+            const scaleFactor = lastPinchDist / dist;
+            desiredRadius = Math.max(3.6, Math.min(24, desiredRadius * scaleFactor));
+          }
+          lastCenterX = cx;
+          lastCenterY = cy;
+          lastPinchDist = dist;
+        }
+      };
+
       const onWheel = (e) => {
         e.preventDefault();
         desiredRadius = Math.max(3.6, Math.min(24, desiredRadius + e.deltaY * 0.01));
@@ -2659,6 +2713,7 @@
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
       renderer.domElement.addEventListener('contextmenu', onContextMenu);
       window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
       window.addEventListener('pointermove', onPointerMove);
       renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
 
@@ -2812,9 +2867,12 @@
           }
           if (hintEl) {
             hintEl.textContent = flag
-              ? (lang === 'zh' ? '🖱️ 3D 立體模式：左鍵旋轉視角｜Shift+拖曳平移｜滾輪縮放' : '🖱️ 3D Mode: Drag to rotate | Shift+Drag to pan | Scroll to zoom')
-              : (lang === 'zh' ? '🖱️ 2D 平面模式：左鍵拖曳平移｜滾輪縮放｜點右上角「切換 3D 立體地形」檢視立體起伏' : '🖱️ 2D Flat Mode: Drag to pan | Scroll to zoom | Click top-right for 3D');
+              ? (lang === 'zh' ? '🖱️ 3D 立體模式：單指旋轉（或點左上切平移）｜雙指滑動平移／捏合縮放｜Shift+拖曳平移' : '🖱️ 3D Mode: 1-finger rotate (or tap top-left to pan) | 2-finger pan/zoom | Shift+Drag pan')
+              : (lang === 'zh' ? '🖱️ 2D 平面模式：左鍵或單指拖曳平移｜滾輪或雙指縮放｜點右上角「切換 3D 立體地形」檢視立體起伏' : '🖱️ 2D Flat Mode: Drag to pan | Pinch/Scroll to zoom | Click top-right for 3D');
           }
+        },
+        zoomBy: (delta) => {
+          desiredRadius = Math.max(3.6, Math.min(24, desiredRadius + delta));
         },
         resize: resizeThree,
         refreshLabels: rebuildThreePins,
@@ -2822,12 +2880,36 @@
           destroyed = true;
           if (animFrameId) cancelAnimationFrame(animFrameId);
           window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
           window.removeEventListener('pointermove', onPointerMove);
           window.removeEventListener('resize', resizeThree);
           try { renderer.dispose(); } catch (e) {}
         }
       };
     }
+
+    function update3DTouchToolbarUI() {
+      const toolbar = document.getElementById('three-touch-toolbar');
+      const modeBtn = document.getElementById('btn-3d-touch-mode');
+      if (toolbar) toolbar.classList.toggle('hidden', !is3DMode);
+      if (modeBtn) {
+        modeBtn.textContent = is3DTouchPanMode
+          ? (lang === 'zh' ? '🖐️ 單指：平移（點切旋轉）' : '🖐️ 1-Finger: Pan (Tap for Rotate)')
+          : (lang === 'zh' ? '🔄 單指：旋轉（點切平移）' : '🔄 1-Finger: Rotate (Tap for Pan)');
+        modeBtn.className = is3DTouchPanMode
+          ? 'btn-bouncy px-3 py-1.5 rounded-xl bg-skyplay-600 hover:bg-skyplay-500 text-white border border-skyplay-300 text-xs font-black shadow-md'
+          : 'btn-bouncy px-3 py-1.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white border border-white/25 text-xs font-black shadow-md backdrop-blur-xs';
+      }
+    }
+
+    window.toggle3DTouchPanMode = function() {
+      is3DTouchPanMode = !is3DTouchPanMode;
+      update3DTouchToolbarUI();
+    };
+
+    window.zoomMap3D = function(delta) {
+      if (threeMap && threeMap.zoomBy) threeMap.zoomBy(delta);
+    };
 
     function updateMapModeButtonUI() {
       const btn = document.getElementById('btn-toggle-3d');
@@ -2847,10 +2929,12 @@
 
     window.reloadMap3D = function() {
       is3DMode = false;
+      is3DTouchPanMode = false;
       currentFocusType = 'landmark';
       currentFocusKey = 'overview';
       updateFocusCard();
       updateMapModeButtonUI();
+      update3DTouchToolbarUI();
       renderLandmarkButtonsUI();
       initMap3D();
       showToast(lang === 'zh' ? '🔄 已重新載入地圖（預設 2D 平面，點選「切換 3D 立體地形」可檢視 3D）' : '🔄 Map reloaded in 2D flat view. Click "Switch to 3D Terrain" for 3D!', 'info');
@@ -2885,7 +2969,9 @@
 
     window.toggleMap3D = function() {
       is3DMode = !is3DMode;
+      if (!is3DMode) is3DTouchPanMode = false;
       updateMapModeButtonUI();
+      update3DTouchToolbarUI();
       if (!threeMap) initMap3D();
       if (threeMap) threeMap.set3DMode(is3DMode);
       broadcastTeacherState();
@@ -3769,6 +3855,7 @@
       if (n2) n2.textContent = langLbl;
 
       updateMapModeButtonUI();
+      update3DTouchToolbarUI();
       if (threeMap) threeMap.set3DMode(is3DMode);
 
       const cloudEl = document.getElementById('cloud-status-login');
