@@ -716,6 +716,9 @@
               <div class="relative w-full h-[340px]">
                 <canvas id="climograph-canvas"></canvas>
               </div>
+              <div class="mt-2 text-xs text-slate-500 font-bold text-right">
+                資料來源：NOAA NCEI（美國）與 ECCC（加拿大）1991–2020 官方氣候常態值
+              </div>
             </div>
             <div class="lg:col-span-5 space-y-3 bg-sky-50/70 rounded-2xl border-2 border-sky-200 p-5">
               <h3 class="text-sky-900">🔍 判圖重點與氣候成因</h3>
@@ -749,6 +752,9 @@
               <h3 class="text-rose-700 mb-2">❓ 神秘城市雨溫圖</h3>
               <div class="relative w-full h-[340px]">
                 <canvas id="detective-climograph-canvas"></canvas>
+              </div>
+              <div class="mt-2 text-xs text-slate-500 font-bold text-right">
+                資料來源：NOAA NCEI（美國）與 ECCC（加拿大）1991–2020 官方氣候常態值
               </div>
             </div>
             <div class="lg:col-span-6 space-y-4">
@@ -1400,60 +1406,61 @@
       { id: 't6', target: 'east', text: '北段具冰河 U 型谷與伊利運河，串聯五大湖與大西洋良港' }
     ];
 
+    // 7 Representative Cities — Official 1991–2020 Climate Normals (NOAA NCEI & ECCC)
     const CITIES = [
       {
         id: 'barrow', name: '巴羅（烏特恰維克）', en: 'Barrow (Utqiaġvik)', lat: 71.2906, lng: -156.7886,
         type: '極地苔原氣候',
-        temps: [-25.2, -26.5, -24.8, -17.0, -6.2, 1.5, 4.7, 3.8, -0.5, -8.8, -17.5, -23.0],
-        precips: [4, 4, 3, 5, 5, 9, 25, 27, 18, 12, 6, 4],
-        features: '終年嚴寒，僅夏季短暫月均溫略高於 0°C（未達 10°C），年降水量稀少（約 120mm），地表為永凍土與苔原。',
+        temps: [-24.2, -24.4, -23.6, -15.6, -5.2, 2.2, 5.4, 4.3, 0.9, -6.0, -14.6, -21.3],
+        precips: [3.6, 5.3, 4.6, 4.6, 7.1, 11.0, 25.0, 28.0, 20.0, 14.0, 9.4, 5.6],
+        features: '終年嚴寒，僅夏季短暫月均溫略高於 0°C（未達 10°C），年降水量稀少（約 138mm），地表為永凍土與苔原。',
         causes: ['高緯度極圈內日照斜射', '極地高壓與寒帶冷氣團']
       },
       {
         id: 'yellowknife', name: '黃刀鎮（耶洛奈夫）', en: 'Yellowknife', lat: 62.4540, lng: -114.3718,
         type: '副極地氣候（針葉林）',
-        temps: [-25.6, -22.9, -16.8, -5.3, 4.6, 13.3, 17.0, 14.2, 7.2, -1.7, -13.7, -21.8],
-        precips: [14, 14, 14, 11, 18, 29, 41, 39, 36, 30, 23, 16],
-        features: '冬季漫長嚴寒（-25°C）、夏季短暫涼暖（17°C），年溫差高達 42°C 以上，夏雨略多，為針葉林與極光勝地。',
+        temps: [-25.5, -22.7, -16.6, -5.5, 5.3, 13.8, 17.1, 14.5, 7.6, -1.0, -12.6, -21.8],
+        precips: [15.0, 11.0, 14.1, 11.6, 16.3, 28.9, 40.4, 44.0, 43.0, 28.8, 25.8, 15.1],
+        features: '冬季漫長嚴寒（-25.5°C）、夏季短暫涼暖（17.1°C），年溫差高達 42°C 以上，夏秋降水略多，為針葉林與極光勝地。',
         causes: ['高緯度冬季漫長嚴寒', '深居內陸大陸性強年溫差大']
       },
       {
         id: 'bellingham', name: '柏令罕', en: 'Bellingham', lat: 48.7519, lng: -122.4787,
         type: '溫帶海洋性氣候',
-        temps: [3.8, 5.2, 7.4, 9.8, 12.9, 15.6, 17.8, 17.7, 14.6, 10.2, 6.4, 3.6],
-        precips: [122, 92, 90, 68, 59, 46, 28, 33, 52, 96, 148, 125],
-        features: '冬暖夏涼、年溫差小（僅約 14°C），終年有雨且秋冬降水更豐沛（年雨量近 960mm）。',
+        temps: [4.6, 5.4, 7.3, 9.8, 13.1, 15.4, 17.7, 17.7, 14.7, 10.6, 6.9, 4.3],
+        precips: [114, 72, 85, 70, 57, 41, 22, 29, 51, 98, 132, 110],
+        features: '冬暖夏涼、年溫差小（約 13°C），終年有雨且秋冬降水更豐沛（年雨量約 881mm）。',
         causes: ['終年盛行西風迎風坡', '阿拉斯加暖流增溫增濕']
       },
       {
         id: 'santacruz', name: '聖克魯斯', en: 'Santa Cruz', lat: 36.9741, lng: -122.0308,
         type: '溫帶地中海型氣候',
-        temps: [10.4, 11.4, 12.4, 13.6, 15.2, 17.1, 18.0, 18.2, 17.8, 15.8, 12.6, 10.2],
-        precips: [158, 148, 115, 52, 18, 5, 1, 2, 8, 38, 95, 142],
-        features: '典型「夏乾冬雨」！夏季晴朗乾燥但受涼流調節並不酷熱，冬季溫和多雨。',
+        temps: [11.1, 11.8, 12.9, 14.2, 15.7, 17.1, 17.9, 18.4, 18.2, 16.5, 13.1, 10.7],
+        precips: [163, 155, 109, 52, 22, 6.1, 0.3, 1.0, 2.5, 34, 81, 153],
+        features: '典型「夏乾冬雨」！夏季晴朗乾燥但受涼流調節並不酷熱，冬季溫和多雨（年雨量約 779mm）。',
         causes: ['夏副熱帶高壓冬西風交替', '加利福尼亞涼流使夏季涼爽']
       },
       {
         id: 'lasvegas', name: '拉斯維加斯', en: 'Las Vegas', lat: 36.1699, lng: -115.1398,
         type: '溫帶沙漠氣候',
-        temps: [8.8, 11.4, 15.2, 19.4, 24.8, 30.2, 33.4, 32.3, 27.8, 20.6, 13.2, 8.4],
-        precips: [14, 18, 11, 4, 3, 2, 10, 10, 7, 7, 9, 12],
-        features: '終年乾燥少雨（年雨量僅約 107mm），夏季酷熱、日夜與冬夏溫差皆大。',
+        temps: [9.7, 11.9, 16.0, 19.8, 25.2, 30.9, 34.0, 33.2, 28.7, 21.3, 14.0, 9.0],
+        precips: [14.0, 20.0, 11.0, 5.1, 1.8, 1.0, 9.7, 8.1, 8.1, 8.1, 7.6, 11.0],
+        features: '終年乾燥少雨（年雨量僅約 106mm），夏季酷熱、日夜與冬夏溫差皆大。',
         causes: ['西部高山背風側（雨影效應）', '深居內陸山間盆地、距海較遠']
       },
       {
         id: 'chicago', name: '芝加哥', en: 'Chicago', lat: 41.8781, lng: -87.6298,
         type: '溫帶大陸性氣候',
-        temps: [-4.6, -2.3, 3.6, 9.8, 15.8, 21.4, 24.0, 23.1, 18.8, 12.0, 4.8, -2.0],
-        precips: [48, 46, 66, 94, 104, 102, 96, 104, 84, 76, 78, 58],
-        features: '冬寒夏熱、年溫差大（近 29°C），全年有降水且夏季對流雨較多，冬季常降大雪。',
+        temps: [-3.8, -1.8, 3.9, 9.8, 15.9, 21.4, 24.1, 23.2, 19.1, 12.2, 5.2, -0.8],
+        precips: [51, 50, 62, 95, 114, 104, 94, 108, 81, 87, 61, 54],
+        features: '冬寒夏熱、年溫差大（近 28°C），全年有降水且夏季對流雨較多，冬季常降大雪。',
         causes: ['深居內陸大陸性強年溫差大', '冬春大湖效應與冷氣團，易有暴風雪']
       },
       {
         id: 'jacksonville', name: '傑克孫維', en: 'Jacksonville', lat: 30.3322, lng: -81.6557,
         type: '夏雨型暖濕氣候',
-        temps: [12.1, 13.8, 16.9, 20.1, 23.8, 26.9, 28.1, 27.9, 25.9, 21.6, 16.8, 13.2],
-        precips: [84, 82, 95, 76, 86, 168, 165, 178, 198, 98, 56, 68],
+        temps: [12.3, 14.2, 16.9, 20.1, 23.8, 26.8, 28.1, 27.8, 26.0, 21.8, 16.8, 13.7],
+        precips: [83, 73, 84, 74, 87, 193, 172, 175, 192, 102, 51, 71],
         features: '冬季溫和、夏季炎熱潮濕，夏秋對流雨與颶風雨豐沛（年雨量逾 1,350mm）。',
         causes: ['大西洋暖濕氣流（東南風）水氣充沛', '墨西哥灣暖流增溫增濕']
       }
@@ -2678,7 +2685,7 @@
       document.getElementById('climate-causes-list').innerHTML = city.causes.map(c => `<li>${c}</li>`).join('');
 
       const avgT = (city.temps.reduce((a, b) => a + b, 0) / 12).toFixed(1);
-      const sumP = city.precips.reduce((a, b) => a + b, 0);
+      const sumP = Math.round(city.precips.reduce((a, b) => a + b, 0));
       document.getElementById('climate-stats-row').innerHTML = `
         <div class="p-3 rounded-xl bg-white border border-sky-200"><div class="text-sm text-slate-500 font-bold">年均溫</div><div class="font-black text-rose-600">${avgT} °C</div></div>
         <div class="p-3 rounded-xl bg-white border border-sky-200"><div class="text-sm text-slate-500 font-bold">年總降水量</div><div class="font-black text-sky-700">${sumP} mm</div></div>
@@ -3343,7 +3350,6 @@
       if (!isTeacher) return;
       const list = [...teacherStudentsCache];
 
-      // Update class filter options
       const filterEl = document.getElementById('dash-filter-class');
       const prevCls = filterEl ? filterEl.value : 'all';
       if (filterEl) {
@@ -3356,7 +3362,6 @@
       const activeCls = filterEl ? filterEl.value : 'all';
       const filtered = activeCls === 'all' ? list : list.filter(s => (s.cls || '未填班級') === activeCls);
 
-      // Sort
       const sortBy = document.getElementById('dash-sort-by')?.value || 'score';
       filtered.sort((a, b) => {
         if (sortBy === 'score') return (b.score || 0) - (a.score || 0);
@@ -3364,14 +3369,12 @@
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       });
 
-      // KPIs
       const avg = filtered.length ? Math.round(filtered.reduce((acc, s) => acc + (s.score || 0), 0) / filtered.length) : 0;
       const m3Cnt = filtered.filter(s => s.lastAnswer && s.lastAnswer.trim()).length;
       document.getElementById('kpi-stu-count').textContent = `${filtered.length} 人`;
       document.getElementById('kpi-avg-score').textContent = `${avg} 分`;
       document.getElementById('kpi-m3-count').textContent = `${m3Cnt} 份`;
 
-      // Progress Table
       const tbody = document.getElementById('teacher-students-tbody');
       if (tbody) {
         if (!filtered.length) {
@@ -3394,7 +3397,6 @@
         }
       }
 
-      // Mission 3 Answer Wall
       const wall = document.getElementById('teacher-wall-grid');
       if (wall) {
         const answers = filtered.filter(s => s.lastAnswer && s.lastAnswer.trim());
