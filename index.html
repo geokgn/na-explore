@@ -195,11 +195,19 @@
       fill-opacity: 1 !important;
     }
 
+    /* Tornado Alley Diagonal Hatch Pattern */
+    .tornado-hatch-poly {
+      fill: url(#tornado-hatch-pattern) !important;
+      fill-opacity: 1 !important;
+    }
+
     /* Isolate map stacking context */
     #nba-map-wrap,
     #map3d-viewport-wrap,
     #parks-map-wrap,
     #climate-map-wrap,
+    #hazard-dist-map-wrap,
+    #tornado-form-map-wrap,
     #resource-map-wrap {
       isolation: isolate;
       z-index: 1;
@@ -314,6 +322,10 @@
         <rect width="16" height="10" fill="rgba(255, 248, 235, 0.48)"></rect>
         <line x1="1" y1="3" x2="10" y2="3" stroke="#8C5319" stroke-width="2" stroke-linecap="round"></line>
         <line x1="6" y1="8" x2="15" y2="8" stroke="#8C5319" stroke-width="2" stroke-linecap="round"></line>
+      </pattern>
+      <pattern id="tornado-hatch-pattern" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="12" height="12" fill="rgba(254, 226, 226, 0.25)"></rect>
+        <line x1="0" y1="0" x2="0" y2="12" stroke="#E27D7D" stroke-width="4.2"></line>
       </pattern>
     </defs>
   </svg>
@@ -783,6 +795,57 @@
 
     <!-- ==================== MODULE 3: EXTREME HAZARDS & RAIN SHADOW ==================== -->
     <section id="tab-hazards" class="tab-panel hidden space-y-6">
+      <!-- 3A. US Natural Hazards Distribution Map -->
+      <div class="card-soft rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-slate-900">🗺️ 美國自然災害分布圖</h2>
+            <p class="text-slate-600">觀察美國本土與阿拉斯加的板塊交界帶、規模 6 以上地震、龍捲風、暴風雪與颶風侵襲路徑分布，可點選下方圖例篩選圖層。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="focusHazardView('us')" class="btn-bouncy px-4 py-2 rounded-2xl bg-sky-600 text-white font-black shadow-sm">
+              🗺️ 美國本土
+            </button>
+            <button onclick="focusHazardView('ak')" class="btn-bouncy px-4 py-2 rounded-2xl bg-cyan-100 hover:bg-cyan-200 text-cyan-950 font-black border-2 border-cyan-300">
+              ❄️ 阿拉斯加
+            </button>
+          </div>
+        </div>
+
+        <div id="hazard-dist-legend" class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200"></div>
+
+        <div id="hazard-dist-map-wrap" class="map-responsive-box relative w-full h-[58vh] min-h-[440px] sm:h-[560px] lg:h-[620px] rounded-2xl border-2 border-slate-300 overflow-hidden bg-slate-100">
+          <div id="hazard-dist-leaflet-map" class="w-full h-full"></div>
+          <button onclick="toggleMapFullscreen('hazard-dist-map-wrap', this)" class="btn-bouncy absolute top-3 right-3 z-[500] px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border-2 border-white/30 font-black shadow-lg">
+            ⛶ 放大全螢幕
+          </button>
+        </div>
+      </div>
+
+      <!-- 3B. Tornado Formation Schematic Map -->
+      <div class="card-soft rounded-3xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-slate-900">🌪️ 美國龍捲風成因示意圖</h2>
+          <p class="text-slate-600">來自北方的乾冷空氣、西南方的暖乾空氣與墨西哥灣的暖濕空氣，在平坦的中部平原交會形成冷鋒與暖鋒，造就「龍捲風走廊」。</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200 text-sm font-black">
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-blue-300 border border-blue-500 inline-block"></span>乾冷空氣</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-yellow-300 border border-amber-500 inline-block"></span>暖乾空氣</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-orange-300 border border-orange-500 inline-block"></span>暖濕空氣</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded border-2 border-rose-400 inline-block" style="background:repeating-linear-gradient(-45deg,#E27D7D,#E27D7D 3px,#FEE2E2 3px,#FEE2E2 6px);"></span>龍捲風走廊</span>
+          <span class="inline-flex items-center gap-1.5 text-blue-700">▼ 冷鋒</span>
+          <span class="inline-flex items-center gap-1.5 text-red-600">● 暖鋒</span>
+        </div>
+
+        <div id="tornado-form-map-wrap" class="map-responsive-box relative w-full h-[58vh] min-h-[440px] sm:h-[560px] lg:h-[620px] rounded-2xl border-2 border-slate-300 overflow-hidden bg-slate-100">
+          <div id="tornado-form-leaflet-map" class="w-full h-full"></div>
+          <button onclick="toggleMapFullscreen('tornado-form-map-wrap', this)" class="btn-bouncy absolute top-3 right-3 z-[500] px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border-2 border-white/30 font-black shadow-lg">
+            ⛶ 放大全螢幕
+          </button>
+        </div>
+      </div>
+
       <!-- Mission 1: 3 Seasonal Hazards -->
       <div class="card-soft rounded-3xl p-4 sm:p-6 space-y-4">
         <div>
@@ -1597,8 +1660,8 @@
     /* =====================================================================
        4. TAB NAVIGATION & MAP FULLSCREEN / RESIZE HANDLING
        ===================================================================== */
-    let nbaMap, parksMap, climateMap, resourceMap;
-    let mapsInitialized = { nba: false, topo: false, climate: false, resource: false };
+    let nbaMap, parksMap, climateMap, hazardDistMap, tornadoFormMap, resourceMap;
+    let mapsInitialized = { nba: false, topo: false, climate: false, hazards: false, resource: false };
 
     function switchTab(tabId, fromSync = false) {
       if (!fromSync && !isTeacher && isStudentTabLocked) {
@@ -1625,6 +1688,7 @@
           mapsInitialized.topo = true;
         }
         if (tabId === 'tab-climate' && !mapsInitialized.climate) initClimateMap();
+        if (tabId === 'tab-hazards' && !mapsInitialized.hazards) initHazardMaps();
         if (tabId === 'tab-resources' && !mapsInitialized.resource) initResourceMap();
         refreshAllLeafletMaps();
         window.dispatchEvent(new Event('resize'));
@@ -1636,7 +1700,7 @@
     }
 
     function refreshAllLeafletMaps() {
-      [nbaMap, parksMap, climateMap, resourceMap].forEach(m => {
+      [nbaMap, parksMap, climateMap, hazardDistMap, tornadoFormMap, resourceMap].forEach(m => {
         if (m) {
           try { m.invalidateSize(); } catch (e) {}
         }
@@ -2798,9 +2862,310 @@
     }
 
     /* =====================================================================
-       8. MODULE 3: HAZARDS, RAIN SHADOW & MISSION 3
+       8. MODULE 3: HAZARDS MAPS, RAIN SHADOW & MISSION 3
        ===================================================================== */
     let selectedRainTagId = null;
+    let hazardDistGroups = {};
+
+    function getMapBearingDeg(mapObj, fromPt, toPt) {
+      const p1 = mapObj.project(L.latLng(fromPt[0], fromPt[1]), 4);
+      const p2 = mapObj.project(L.latLng(toPt[0], toPt[1]), 4);
+      return Math.atan2(p2.x - p1.x, -(p2.y - p1.y)) * (180 / Math.PI);
+    }
+
+    function initHazardMaps() {
+      if (mapsInitialized.hazards) return;
+      mapsInitialized.hazards = true;
+      initHazardDistMap();
+      initTornadoFormMap();
+    }
+
+    function initHazardDistMap() {
+      hazardDistMap = L.map('hazard-dist-leaflet-map', { ...TOUCH_MAP_OPTS, minZoom: 3, maxZoom: 7 });
+      createBaseTileLayer().addTo(hazardDistMap);
+      createBoundaryOverlay().addTo(hazardDistMap);
+
+      // 1. Blizzard (暴風雪) Purple Zones
+      const gBlizzard = L.layerGroup();
+      const blizzardPolys = [
+        // Western Mountains (Cascades & Rockies)
+        [[48.8, -122.0], [48.8, -112.0], [45.0, -108.0], [45.2, -104.0], [42.0, -105.0], [37.0, -106.0], [36.5, -108.5], [39.5, -111.5], [37.5, -113.5], [41.5, -115.0], [41.5, -119.5], [37.5, -119.0], [39.0, -120.8], [44.0, -122.2]],
+        // Upper Midwest & Great Lakes
+        [[48.8, -97.5], [48.2, -90.0], [46.5, -84.0], [43.5, -82.5], [41.5, -83.0], [41.8, -87.5], [42.8, -90.5], [42.0, -96.5], [45.0, -98.5]],
+        // Northeast & Northern Appalachians
+        [[47.3, -69.5], [45.0, -67.0], [42.0, -70.0], [40.5, -74.0], [39.5, -77.5], [38.0, -80.0], [40.5, -81.0], [43.0, -79.0], [45.0, -75.0]],
+        // Alaska
+        [[69.5, -162.0], [69.5, -141.0], [60.5, -141.0], [60.0, -152.0], [63.5, -162.0]]
+      ];
+      blizzardPolys.forEach(coords => {
+        L.polygon(coords, { color: '#7E22CE', weight: 1.5, fillColor: '#9353B2', fillOpacity: 0.55 })
+          .addTo(gBlizzard)
+          .bindPopup('<strong>❄️ 暴風雪多發區</strong><br>受極地大陸冷氣團南下、大湖效應與高山地形抬升影響，冬季常降大暴雪。');
+      });
+      hazardDistGroups.blizzard = gBlizzard.addTo(hazardDistMap);
+
+      // 2. Tornado (龍捲風) Pink Zone
+      const gTornado = L.layerGroup();
+      const tornadoPoly = [
+        [44.5, -101.5], [44.0, -96.0], [41.5, -92.5], [38.5, -94.0],
+        [36.0, -95.0], [32.5, -96.5], [29.8, -98.5], [30.2, -101.8],
+        [33.5, -103.5], [37.5, -103.8], [41.5, -103.5]
+      ];
+      L.polygon(tornadoPoly, { color: '#E11D48', weight: 1.5, fillColor: '#F29B9B', fillOpacity: 0.65 })
+        .addTo(gTornado)
+        .bindPopup('<strong>🌪️ 龍捲風多發區（龍捲風走廊）</strong><br>中部平原南北敞開，春夏乾冷與暖濕氣團在此劇烈交會形成強對流。');
+      hazardDistGroups.tornado = gTornado.addTo(hazardDistMap);
+
+      // 3. Plate Boundary & Earthquakes (板塊交界帶與規模>6地震)
+      const gQuake = L.layerGroup();
+      const plateLines = [
+        [[49.0, -129.5], [45.5, -130.0], [41.5, -125.5], [40.3, -124.4], [37.8, -122.5], [35.5, -120.2], [33.8, -116.5], [31.5, -114.5], [27.5, -111.5]],
+        [[53.0, -172.0], [54.5, -162.0], [57.2, -153.5], [60.2, -145.5], [58.5, -139.0]]
+      ];
+      plateLines.forEach(line => {
+        L.polyline(line, { color: '#EA580C', weight: 3.5, opacity: 0.95 })
+          .addTo(gQuake)
+          .bindPopup('<strong>🌋 板塊交界帶</strong><br>太平洋板塊與北美板塊交界，地殼活動劇烈，地震頻繁。');
+      });
+
+      // San Andreas Fault transform arrows & label
+      L.marker([36.8, -121.6], {
+        icon: L.divIcon({
+          className: '',
+          html: `<div style="display:flex;align-items:center;gap:4px;transform:translate(-95%,-50%);pointer-events:none;">
+            <div style="background:rgba(255,255,255,0.92);color:#DC2626;padding:2px 7px;border-radius:8px;font-size:12px;font-weight:900;white-space:nowrap;border:1.5px solid #DC2626;">聖安德魯斯斷層</div>
+            <svg width="22" height="32" viewBox="0 0 22 32" style="transform:rotate(-28deg);"><path d="M7,28 L7,4 M4,9 L7,4 L10,9" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M15,4 L15,28 M12,23 L15,28 L18,23" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          </div>`,
+          iconSize: [0, 0]
+        }),
+        interactive: false
+      }).addTo(gQuake);
+
+      const quakePts = [
+        [48.2, -125.0], [47.5, -122.4], [44.6, -129.0], [43.5, -127.5], [41.2, -124.8],
+        [40.4, -124.5], [39.4, -123.5], [37.8, -122.5], [37.0, -121.9], [36.2, -120.8],
+        [35.2, -119.0], [34.2, -118.4], [34.0, -116.5], [32.8, -115.5], [38.8, -118.2],
+        [40.5, -117.5], [44.7, -111.1], [44.0, -113.8], [36.5, -89.5], [32.9, -80.0],
+        [61.0, -147.6], [60.2, -149.8], [59.4, -151.5], [57.8, -153.5], [56.2, -157.5],
+        [54.5, -162.5], [53.2, -166.8], [63.5, -147.5], [19.4, -155.3]
+      ];
+      quakePts.forEach(([la, ln]) => {
+        L.circleMarker([la, ln], {
+          radius: 4, color: '#FFFFFF', weight: 1, fillColor: '#1E3A8A', fillOpacity: 0.92
+        }).addTo(gQuake).bindPopup('<strong>📍 歷史強震（芮氏規模 &gt; 6）</strong>');
+      });
+      hazardDistGroups.quake = gQuake.addTo(hazardDistMap);
+
+      // 4. Hurricane Tracks (颶風侵襲路徑) Green Curved Arrows
+      const gHurricane = L.layerGroup();
+      const hurricaneTracks = [
+        [[21.5, -71.0], [25.5, -78.5], [29.5, -77.8], [34.5, -73.0], [38.2, -70.0]],
+        [[22.0, -76.0], [25.8, -81.0], [29.2, -84.0], [32.8, -81.0], [34.5, -78.0]],
+        [[21.5, -79.5], [24.8, -86.5], [28.0, -90.5], [31.5, -89.5], [33.2, -87.0]],
+        [[21.0, -82.0], [24.2, -90.0], [27.5, -94.5], [31.2, -94.2], [33.5, -93.0]],
+        [[22.5, -85.0], [24.5, -91.5], [26.2, -96.5]]
+      ];
+      hurricaneTracks.forEach(pts => {
+        L.polyline(pts, { color: '#15803D', weight: 3.5, opacity: 0.92 })
+          .addTo(gHurricane)
+          .bindPopup('<strong>🌀 颶風侵襲路徑</strong><br>夏秋季節生成於熱帶大西洋與墨西哥灣，攜帶狂風暴雨侵襲美東南沿海。');
+        const endPt = pts[pts.length - 1];
+        const prevPt = pts[pts.length - 2];
+        const deg = getMapBearingDeg(hazardDistMap, prevPt, endPt);
+        const arrowHtml = `<svg width="20" height="20" viewBox="0 0 24 24" style="display:block;transform:rotate(${deg.toFixed(1)}deg);transform-origin:12px 12px;"><polygon points="12,2 21,20 12,15.5 3,20" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/></svg>`;
+        L.marker(endPt, {
+          icon: L.divIcon({ className: '', html: arrowHtml, iconSize: [20, 20], iconAnchor: [10, 10] }),
+          interactive: false
+        }).addTo(gHurricane);
+      });
+      hazardDistGroups.hurricane = gHurricane.addTo(hazardDistMap);
+
+      // 5. Representative Cities (都市)
+      const gCities = L.layerGroup();
+      const hazardCities = [
+        { name: '舊金山', lat: 37.77, lng: -122.42, pos: 'left:14px;top:-6px;' },
+        { name: '堪薩斯城', lat: 39.10, lng: -94.58, pos: 'left:14px;top:-6px;' },
+        { name: '奧克拉荷馬市', lat: 35.47, lng: -97.52, pos: 'left:14px;top:-6px;' },
+        { name: '紐奧良', lat: 29.95, lng: -90.07, pos: 'right:14px;top:-6px;' },
+        { name: '邁阿密', lat: 25.76, lng: -80.19, pos: 'left:14px;top:-6px;' },
+        { name: '紐約', lat: 40.71, lng: -74.01, pos: 'right:14px;top:-6px;' },
+        { name: '波士頓', lat: 42.36, lng: -71.06, pos: 'right:14px;top:-10px;' },
+        { name: '安克拉治', lat: 61.22, lng: -149.90, pos: 'right:14px;top:-6px;' }
+      ];
+      hazardCities.forEach(c => {
+        L.marker([c.lat, c.lng], {
+          icon: L.divIcon({
+            className: '',
+            html: `<div style="position:relative;width:12px;height:12px;">
+              <div style="width:11px;height:11px;border-radius:9999px;background:#FFFFFF;border:2.5px solid #0F172A;box-shadow:0 1px 4px rgba(0,0,0,0.4);"></div>
+              <div style="position:absolute;${c.pos}display:inline-block;width:max-content;background:rgba(255,255,255,0.92);color:#0F172A;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.2);">${c.name}</div>
+            </div>`,
+            iconSize: [12, 12],
+            iconAnchor: [6, 6]
+          })
+        }).addTo(gCities);
+      });
+      hazardDistGroups.cities = gCities.addTo(hazardDistMap);
+
+      focusHazardView('us');
+      renderHazardDistLegend();
+    }
+
+    function focusHazardView(which) {
+      if (!hazardDistMap) return;
+      if (which === 'us') hazardDistMap.fitBounds([[23.5, -126.0], [49.2, -66.5]], { padding: [20, 20] });
+      else hazardDistMap.setView([62.0, -152.0], 4);
+    }
+
+    function renderHazardDistLegend() {
+      const bar = document.getElementById('hazard-dist-legend');
+      if (!bar) return;
+      const items = [
+        { k: 'all', label: '🗺️ 全部顯示' },
+        { k: 'tornado', label: '🟥 龍捲風' },
+        { k: 'blizzard', label: '🟪 暴風雪' },
+        { k: 'hurricane', label: '↗️ 颶風侵襲路徑' },
+        { k: 'quake', label: '🔴 板塊交界帶與地震（規模>6）' }
+      ];
+      bar.innerHTML = items.map(it =>
+        `<button onclick="filterHazardDistLayer('${it.k}')" class="btn-bouncy px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 border-2 border-slate-300 font-black">${it.label}</button>`
+      ).join('');
+    }
+
+    function filterHazardDistLayer(key) {
+      Object.entries(hazardDistGroups).forEach(([k, grp]) => {
+        if (k === 'cities') return;
+        if (key === 'all' || key === k) {
+          if (!hazardDistMap.hasLayer(grp)) grp.addTo(hazardDistMap);
+        } else {
+          if (hazardDistMap.hasLayer(grp)) hazardDistMap.removeLayer(grp);
+        }
+      });
+    }
+
+    function initTornadoFormMap() {
+      tornadoFormMap = L.map('tornado-form-leaflet-map', { ...TOUCH_MAP_OPTS, minZoom: 3, maxZoom: 6 });
+      createBaseTileLayer().addTo(tornadoFormMap);
+      createBoundaryOverlay().addTo(tornadoFormMap);
+      tornadoFormMap.fitBounds([[24.0, -124.5], [49.0, -68.0]], { padding: [18, 18] });
+
+      // 1. Tornado Alley (龍捲風走廊) Hatched Polygon
+      const alleyPoly = [
+        [45.5, -102.0], [45.0, -96.5], [43.0, -93.0], [40.5, -94.0],
+        [37.0, -95.2], [33.5, -96.5], [29.8, -98.0], [30.2, -101.8],
+        [34.5, -104.2], [39.5, -104.2], [43.5, -103.5]
+      ];
+      L.polygon(alleyPoly, { color: '#DC6B6B', weight: 2, className: 'tornado-hatch-poly' })
+        .addTo(tornadoFormMap)
+        .bindPopup('<strong>🌪️ 龍捲風走廊（Tornado Alley）</strong><br>涵蓋南達科他、內布拉斯加、堪薩斯、奧克拉荷馬、德克薩斯與科羅拉多東部。');
+
+      // 2. Dry Cold Air (乾冷空氣) Blue Blob + Arrow
+      L.polygon([
+        [48.5, -112.0], [48.2, -102.5], [44.5, -101.0], [40.5, -104.5],
+        [40.0, -111.5], [43.5, -114.5]
+      ], { color: '#3B82F6', weight: 1.5, fillColor: '#93C5FD', fillOpacity: 0.55 })
+        .addTo(tornadoFormMap)
+        .bindPopup('<strong>❄️ 乾冷空氣</strong><br>來自北方高緯度與落磯山高空的乾冷氣流向南推進。');
+
+      const coldArrowPts = [[44.2, -106.5], [41.0, -105.5], [37.5, -104.6]];
+      L.polyline(coldArrowPts, { color: '#475569', weight: 6, opacity: 0.85 }).addTo(tornadoFormMap);
+      L.marker(coldArrowPts[2], {
+        icon: L.divIcon({
+          className: '',
+          html: `<svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:rotate(${getMapBearingDeg(tornadoFormMap, coldArrowPts[1], coldArrowPts[2]).toFixed(1)}deg);"><polygon points="12,2 22,20 12,15 2,20" fill="#475569"/></svg>`,
+          iconSize: [24, 24], iconAnchor: [12, 12]
+        }), interactive: false
+      }).addTo(tornadoFormMap);
+
+      // 3. Warm Dry Air (暖乾空氣) Yellow Blob + Arrow
+      L.polygon([
+        [35.2, -111.5], [35.5, -105.5], [32.2, -104.0], [29.2, -107.0],
+        [30.2, -112.5], [33.0, -113.5]
+      ], { color: '#EAB308', weight: 1.5, fillColor: '#FDE047', fillOpacity: 0.55 })
+        .addTo(tornadoFormMap)
+        .bindPopup('<strong>☀️ 暖乾空氣</strong><br>來自美國西南部乾燥高原與沙漠區的暖乾氣流向東北移動。');
+
+      const dryArrowPts = [[32.5, -106.5], [34.0, -103.5], [35.2, -101.2]];
+      L.polyline(dryArrowPts, { color: '#D97706', weight: 5, opacity: 0.9 }).addTo(tornadoFormMap);
+      L.marker(dryArrowPts[2], {
+        icon: L.divIcon({
+          className: '',
+          html: `<svg width="22" height="22" viewBox="0 0 24 24" style="display:block;transform:rotate(${getMapBearingDeg(tornadoFormMap, dryArrowPts[1], dryArrowPts[2]).toFixed(1)}deg);"><polygon points="12,2 22,20 12,15 2,20" fill="#D97706"/></svg>`,
+          iconSize: [22, 22], iconAnchor: [11, 11]
+        }), interactive: false
+      }).addTo(tornadoFormMap);
+
+      // 4. Warm Moist Air (暖濕空氣) Orange-Peach Blob + Arrow
+      L.polygon([
+        [35.0, -96.5], [35.2, -88.5], [30.0, -86.5], [25.5, -89.5],
+        [25.2, -96.5], [29.0, -101.5], [32.5, -99.5]
+      ], { color: '#EA580C', weight: 1.5, fillColor: '#FB923C', fillOpacity: 0.5 })
+        .addTo(tornadoFormMap)
+        .bindPopup('<strong>🌊 暖濕空氣</strong><br>來自墨西哥灣的溫暖潮濕氣流北上，提供龍捲風豐沛水氣與能量。');
+
+      const moistArrowPts = [[31.0, -94.0], [35.0, -94.2], [39.5, -94.2]];
+      L.polyline(moistArrowPts, { color: '#E11D48', weight: 6, opacity: 0.85 }).addTo(tornadoFormMap);
+      L.marker(moistArrowPts[2], {
+        icon: L.divIcon({
+          className: '',
+          html: `<svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:rotate(${getMapBearingDeg(tornadoFormMap, moistArrowPts[1], moistArrowPts[2]).toFixed(1)}deg);"><polygon points="12,2 22,20 12,15 2,20" fill="#E11D48"/></svg>`,
+          iconSize: [24, 24], iconAnchor: [12, 12]
+        }), interactive: false
+      }).addTo(tornadoFormMap);
+
+      // 5. Cold Front (冷鋒) Blue Line with Triangles
+      const coldFrontPts = [[36.8, -106.5], [36.5, -104.5], [36.9, -102.5]];
+      L.polyline(coldFrontPts, { color: '#1D4ED8', weight: 3.5 }).addTo(tornadoFormMap);
+      [[36.65, -105.6, 172], [36.65, -103.5, 162]].forEach(([la, ln, rot]) => {
+        L.marker([la, ln], {
+          icon: L.divIcon({
+            className: '',
+            html: `<svg width="16" height="16" viewBox="0 0 16 16" style="display:block;transform:rotate(${rot}deg);"><polygon points="8,1 15,13 1,13" fill="#1D4ED8"/></svg>`,
+            iconSize: [16, 16], iconAnchor: [8, 8]
+          }), interactive: false
+        }).addTo(tornadoFormMap);
+      });
+
+      // 6. Warm Front (暖鋒) Red Curve with Semicircles
+      const warmFrontPts = [[37.5, -99.8], [40.2, -97.5], [41.8, -94.2], [41.3, -90.8], [39.5, -88.2]];
+      L.polyline(warmFrontPts, { color: '#DC2626', weight: 3.5 }).addTo(tornadoFormMap);
+      [[38.9, -98.6, -40], [41.1, -96.0, -25], [41.7, -92.5, 12], [40.5, -89.4, 38]].forEach(([la, ln, rot]) => {
+        L.marker([la, ln], {
+          icon: L.divIcon({
+            className: '',
+            html: `<svg width="16" height="16" viewBox="0 0 16 16" style="display:block;transform:rotate(${rot}deg);"><path d="M1,11 A7,7 0 0,1 15,11 Z" fill="#DC2626"/></svg>`,
+            iconSize: [16, 16], iconAnchor: [8, 8]
+          }), interactive: false
+        }).addTo(tornadoFormMap);
+      });
+
+      // 7. Labels (Air masses, Fronts, Tornado Alley & States)
+      const tornadoLabels = [
+        { lat: 45.2, lng: -108.5, txt: '乾冷空氣', style: 'color:#1E3A8A;font-size:15px;font-weight:900;text-shadow:0 0 4px #fff;' },
+        { lat: 32.5, lng: -109.2, txt: '暖乾空氣', style: 'color:#78350F;font-size:15px;font-weight:900;text-shadow:0 0 4px #fff;' },
+        { lat: 28.5, lng: -92.5, txt: '暖濕空氣', style: 'color:#7C2D12;font-size:15px;font-weight:900;text-shadow:0 0 4px #fff;' },
+        { lat: 39.2, lng: -101.6, txt: '龍<br>捲<br>風<br>走<br>廊', style: 'color:#1E1B4B;font-size:16px;font-weight:900;line-height:1.2;text-shadow:0 0 5px #fff, 0 0 5px #fff;' },
+        { lat: 37.6, lng: -106.2, txt: '冷鋒', style: 'color:#1D4ED8;font-size:14px;font-weight:900;background:rgba(255,255,255,0.85);padding:1px 6px;border-radius:6px;' },
+        { lat: 39.8, lng: -91.8, txt: '暖鋒', style: 'color:#DC2626;font-size:14px;font-weight:900;background:rgba(255,255,255,0.85);padding:1px 6px;border-radius:6px;' },
+        { lat: 44.3, lng: -100.2, txt: '南達科他', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 41.6, lng: -99.8, txt: '內布拉斯加', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 39.0, lng: -105.5, txt: '科羅拉多', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 38.5, lng: -98.2, txt: '堪薩斯', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 35.6, lng: -97.6, txt: '奧克拉荷馬', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 32.0, lng: -99.5, txt: '德克薩斯', style: 'color:#0F172A;font-size:12px;font-weight:800;text-shadow:0 0 3px #fff;' },
+        { lat: 25.5, lng: -84.0, txt: '墨西哥灣', style: 'color:#0369A1;font-size:13px;font-weight:900;text-shadow:0 0 3px #fff;' }
+      ];
+      tornadoLabels.forEach(item => {
+        L.marker([item.lat, item.lng], {
+          icon: L.divIcon({
+            className: '',
+            html: `<div style="transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;${item.style}">${item.txt}</div>`,
+            iconSize: [0, 0]
+          }),
+          interactive: false
+        }).addTo(tornadoFormMap);
+      });
+    }
 
     function renderHazardsMission() {
       const grid = document.getElementById('hazards-quiz-grid');
