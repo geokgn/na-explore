@@ -1251,6 +1251,52 @@
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
+    // Web Audio API Quiz Sound Effects (Correct / Incorrect)
+    let quizAudioCtx = null;
+    function playQuizSound(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!quizAudioCtx) quizAudioCtx = new AudioCtx();
+        if (quizAudioCtx.state === 'suspended') quizAudioCtx.resume();
+
+        const now = quizAudioCtx.currentTime;
+        if (isCorrect) {
+          // Bright ascending chime (C5 -> E5 -> G5)
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, i) => {
+            const osc = quizAudioCtx.createOscillator();
+            const gain = quizAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.001, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(quizAudioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.24);
+          });
+        } else {
+          // Gentle low descending tone (240Hz -> 175Hz)
+          const notes = [240, 175];
+          notes.forEach((freq, i) => {
+            const osc = quizAudioCtx.createOscillator();
+            const gain = quizAudioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            gain.gain.setValueAtTime(0.001, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.12 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.18);
+            osc.connect(gain);
+            gain.connect(quizAudioCtx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 0.2);
+          });
+        }
+      } catch (e) {}
+    }
+
     function saveLocalStudentState() {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
@@ -1855,8 +1901,10 @@
           cardEl.querySelector('span:last-child').textContent = '✅';
         }
         showNbaReveal(targetTeam);
+        playQuizSound(true);
         showToast(`🎉 答對了！成功解鎖 ${targetTeam.name}！`, 'ok');
       } else {
+        playQuizSound(false);
         showToast(`🤔 再想想喔！線索：「${targetTeam.clue}」`, 'err');
       }
     }
@@ -2465,8 +2513,10 @@
         solvedTopoCount++;
         document.getElementById('topo-match-score').textContent = solvedTopoCount;
         addScore(10);
+        playQuizSound(true);
         showToast('🎉 分類正確！', 'ok');
       } else {
+        playQuizSound(false);
         showToast('🤔 再想想看，這項特徵屬於哪一個地形分區喔！', 'err');
       }
     }
@@ -2522,8 +2572,10 @@
         selectedPhotoId = null;
         document.getElementById('photo-match-score').textContent = matchedPhotos.size;
         addScore(10);
+        playQuizSound(true);
         showToast('🎉 實景照片配對成功！', 'ok');
       } else {
+        playQuizSound(false);
         showToast('🤔 照片地貌不太符合喔，再仔細觀察看看！', 'err');
       }
     }
@@ -2845,12 +2897,14 @@
       if (cityOk && causesOk) {
         fb.className = 'p-4 rounded-2xl font-bold border-2 bg-emerald-50 border-emerald-400 text-emerald-900';
         fb.innerHTML = `🎉 破案成功！這正是 <strong>${city.name}（${city.type}）</strong>！`;
+        playQuizSound(true);
         if (!detSolved.has(city.id)) {
           detSolved.add(city.id);
           document.getElementById('det-score').textContent = detSolved.size;
           addScore(15);
         }
       } else {
+        playQuizSound(false);
         fb.className = 'p-4 rounded-2xl font-bold border-2 bg-rose-50 border-rose-300 text-rose-900';
         fb.innerHTML = `🔎 還差一點！${cityOk ? '✅ 城市答對了，但氣候成因需再調整。' : '❌ 城市判斷有誤，請再對照氣溫與降水分布！'}`;
       }
@@ -3232,8 +3286,10 @@
         if (btn) btn.remove();
         selectedRainTagId = null;
         addScore(10);
+        playQuizSound(true);
         showToast('🎉 雨影效應步驟正確！', 'ok');
       } else {
+        playQuizSound(false);
         showToast('🤔 這個步驟順序不太對喔，想想水氣翻山前後的變化！', 'err');
       }
     }
@@ -3245,10 +3301,12 @@
         btn.className = 'w-full p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-emerald-950';
         btn.textContent = '✅ ' + btn.textContent;
         addScore(10);
+        playQuizSound(true);
         showToast('🎉 答對了！觀念非常清楚！', 'ok');
         if (onCorrectCb) onCorrectCb();
       } else {
         btn.className = 'btn-bouncy w-full p-3.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-left font-bold text-rose-800';
+        playQuizSound(false);
         showToast('🤔 再想想看其他選項喔！', 'err');
       }
     }
